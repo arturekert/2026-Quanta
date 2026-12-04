@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796358807 "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" "main.pdf" "main" 1796358808 0
-  "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" 1796358806 27040 c8de443d0ca55015458d5f771bef59c3 ""
+["pdflatex"] 1796359429 "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" "main.pdf" "main" 1796359430 0
+  "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" 1796359428 24274 68d284557bc96de657dca296750b9281 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -35,7 +35,6 @@
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmsy6.tfm" 1136768653 1116 933a60c408fc0a863a92debe84b2d294 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/tfm/public/cm/cmsy8.tfm" 1136768653 1120 8b7d695260f3cff42e636090a8002094 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
-  "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1248133631 35469 70d41d2b9ea31d5d813066df7c99281c ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1248133631 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb" 1248133631 31764 459c573c03a4949a528c2cc7f557e217 ""
@@ -184,9 +183,9 @@
   "/usr/local/texlive/2023/texmf-var/web2c/pdftex/pdflatex.fmt" 1708002855 7883461 ccd091d7424d3940c343680a3e8673e6 ""
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
   "alicebob.jpg" 1796268036 48902 8cf1dd124897f92c25761ca97f81dfa9 ""
-  "main.aux" 1796358808 589 d5039855dad6b3056f357b11ebfbd467 "pdflatex"
-  "main.out" 1796358808 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "main.tex" 1796358806 27040 c8de443d0ca55015458d5f771bef59c3 ""
+  "main.aux" 1796359430 589 c2884ceefa4d145de38b6b9cd95fe29b "pdflatex"
+  "main.out" 1796359430 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "main.tex" 1796359428 24274 68d284557bc96de657dca296750b9281 ""
   (generated)
   "main.aux"
   "main.log"

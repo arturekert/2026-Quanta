@@ -76,42 +76,18 @@ At first this narrative makes no sense. Surely, if Eve manufactured the two devi
 \[
 xy = a\oplus b
 \]
-defeats the coding prowess of any, no matter how powerful, Eve. No pre-programmed boxes can satisfy it in every round, since this would require the simultaneous validity of
-\[
-a(0) = b(0), \qquad a(1) = b(0), \qquad a(0) = b(1), \qquad a(1) \neq b(1).
-\]
-These four conditions can be represented graphically, with blue links for outputs that must agree and an orange link for outputs that must differ,
-\begin{center}
-\begin{tikzpicture}
-  \node[coin] (A0) at (0,0)     {$a(0)$};
-  \node[coin] (A1) at (0,-1.5)  {$a(1)$};
-  \node[coin] (B0) at (2.6,0)   {$b(0)$};
-  \node[coin] (B1) at (2.6,-1.5) {$b(1)$};
-  \draw[agree] (A0) -- (B0);
-  \draw[agree] (A0) -- (B1);
-  \draw[agree] (A1) -- (B0);
-  \draw[disagree] (A1) -- (B1);
-\end{tikzpicture}
-\end{center}
+defeats the coding prowess of any, no matter how powerful, Eve.
 
-Follow the loop $a(0)\to b(0)\to a(1)\to b(1)\to a(0)$ in the diagram: three links keep the value and one flips it, so we cannot return to where we started with all four conditions intact. Hence, for any pair of deterministic response functions $a(x)$ and $b(y)$, at most three of the four relations can hold; in fact, depending on the choice of $a(x)$ and $b(y)$, either one or three of them do. Because the inputs $x$ and $y$ are chosen uniformly at random, this implies that the winning probability per round is bounded by
+It is not difficult to convince yourself that the best Eve can do in this case is to have this request satisfied on average in 75\% runs of the devices. Anything more than 75\% indicates outputs that are not pre-programmed or pre-determined and hence unknown to any third party, Eve included. No classical devices can deliver such a correlated performance but quantum devices can, pushing the success rate to roughly 86\%. Thus, if Eve is prepared to offer Alice and Bob quantum devices that beat the 75\% classical limit she has to concede that at least some of the outputs bits will be unknown to her. Alice and Bob infer how much Eve knows about the output bits from the success rate and then, if Eve does not know too much, they can use conventional cryptographic tools to turn the partially secret bits into fewer secret ones, which will then form a cryptographic key.
 
-\[
-\fbox{$\displaystyle \omega \leq \frac{3}{4}$}
-\]
-This bound does not improve if the deterministic strategies $a_\lambda(x)$ and $b_\lambda(y)$ vary from round to round according to some probability distribution~$p(\lambda)$, since the overall success rate is a convex combination of individual success rates, each at most~$3/4$. Consequently, from Einstein's viewpoint, the fraction of rounds in which the CHSH condition is satisfied cannot exceed~$3/4$. This constraint is the \emph{CHSH inequality}. It is, however, not the way physicists usually present it. The reformulation in terms of games and boxes is relatively recent, and for historical reasons it is customary to work not with the success probability~$\omega$, but with an alternative parameter, denoted~$S$, related to~$\omega$ by
-
-
-The best Eve can do in this case is to have this request satisfied in 75\% runs of the devices. Anything more than 75\% indicates outputs that are not pre-programmed or pre-determined and hence unknown to any third party, Eve included. No classical devices can deliver such a correlated performance but quantum devices can, pushing the success rate to roughly 86\%. Thus, if Eve is prepared to offer Alice and Bob quantum devices that beat the 75\% classical limit she has to concede that at least some of the outputs bits will be unknown to her. Alice and Bob infer how much Eve knows about the output bits from the success rate and then, if Eve does not know too much, they can use conventional cryptographic tools to turn the partially secret bits into fewer secret ones, which will then form a cryptographic key.
-
-
-The key distribution proceeds as follows. Alice and Bob run their devices choosing their inputs randomly, and independently from each other. In each run, once the outputs are registered, Alice and Bob communicate in public, with Eve listening, and reveal their inputs, but not the outputs. The repetitive use of the devices results in two binary output strings, one held by Alice and one by Bob. In a subsequent public communication, again with Eve listening, Alice and Bob agree on a random sample of the recorded runs for which they reveal the outputs. This allows them to estimate the success rate on the data in the fully disclosed runs. If the estimated success rate is below 75\% the key distribution is abandoned, otherwise Alice and Bob turn the remaining undisclosed outputs into a secret key.
 
 Needless to say, proving security under such weak assumptions, with all the nuts and bolts, is considerably more challenging than in the case of trusted devices. Between the two extremes---at a success rate of 75\% Eve may know everything about the key, and at 86\% she knows nothing---lies an important uncharted twilight zone. Suppose the success rate is 80\% then what? We must put an upper bound on Eve's knowledge for any intermediate success rate, as this determines how Alice and Bob turn their raw output strings into a shorter but secret key. This is not easy.
 
 The important technical figure of merit to be evaluated here is called (just in case you want to impress your friends with the mathematical lingo) ``the conditional smooth min-entropy'', and it should be expressed as a function of the success rate. This quantity determines the length of the final key that can be distilled from a given raw output, but deriving it required considerable mathematical gymnastics. The early results provided an explicit expression for the asymptotic key rate (the ratio between the distillable key length and the length of raw output in the limit of a large number of runs), but the analysis applied only to cases where the devices behaved in the same way in each run, unaffected by the previous or subsequent runs. This is known as the independent and identically distributed (i.i.d.) assumption. At the time even the most fervent advocates of the device independent cryptography had to admit that the result, as neat as it was, had no direct bearing on the device independent scenario, for Eve can manufacture the devices as she sees fit, making successive outputs dependent on what happened in all the previous runs. More recently, the most general case has been finally worked out. It turns out that a realistic device independent scenario can be reduced to the i.i.d. case, showing that Eve cannot do better than making each run of the devices independent from and statistically identical to all other runs. This is of great comfort to both mathematicians and experimentalists for it shows that reasonable key rates can be achieved even in noisy implementations.
 
 One should perhaps mention that the device independent scenario does not have to involve untrusted devices. The protocol is more likely to offer an additional security layer to quantum cryptography with trusted devices, protecting against attacks that exploit unintentional flaws in the design. What is crucial here, however, is the assumption that Alice and Bob prepare their respective inputs randomly and independently from each other. If Alice's and Bob's choices were known in advance then Eve can easily pre-program the results and Alice and Bob would foolishly believe that they generated a secret key. However, as long as Alice's and Bob's choices are their own, unknown and unpredictable, then the most mind-boggling cryptographic scheme ever proposed works just fine and can see the light of the day sooner than many of us expected.
+
+
 
 \begin{sidebox}
 \textbf{Hidden variables.} Quantum mechanics is not deterministic in the following sense: if we prepare two identical systems in the same state and perform the same measurement on each, the results of the measurements may not be the same. This indeterminism is intrinsic because, according to quantum mechanics, the initial quantum states were truly identical. Einstein did not agree with this view and claimed that the two systems, although described by the same quantum state, were not truly identical. He argued that the quantum state of a system does not completely describe it; there are additional, ``hidden'' variables missing from the quantum state. Had we known these variables and how to interpret them, we would have been able to predict the exact results of any measurement.
