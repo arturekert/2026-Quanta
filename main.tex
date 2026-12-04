@@ -5,15 +5,23 @@
 \usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage[margin=2.5cm]{geometry}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{amssymb}
 \usepackage{mdframed}
 \usepackage{graphicx}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
 \newmdenv[linecolor=teal,linewidth=1pt,backgroundcolor=teal!5,
   innerleftmargin=12pt,innerrightmargin=12pt,
   innertopmargin=10pt,innerbottommargin=10pt,
   skipabove=12pt,skipbelow=12pt]{sidebox}
+
+\tikzset{
+  coin/.style={draw,circle,thick,minimum size=1.1cm,inner sep=0pt},
+  agree/.style={very thick,blue!70!black},
+  disagree/.style={very thick,orange!90!black}}
 
 \title{Privacy for the paranoid ones\\[4pt]
   \large Machines are learning to do mathematics. Our secrets may need physics.}
@@ -27,12 +35,11 @@ Edgar Allan Poe, an American writer and an amateur cryptographer, once wrote:
 \begin{quote}
 \emph{``\ldots\ it may be roundly asserted that human ingenuity cannot concoct a cipher which human ingenuity cannot resolve \ldots''}
 \end{quote}
-Is it true? Are we doomed to be deprived of our privacy, no matter how hard we try? If the history of secret communication is any guide, the answer is a resounding ``yes''. There is hardly a shortage of examples illustrating how the most brilliant efforts of code-makers were matched by the ingenuity of code-breakers. Even today, the best that modern cryptography can offer is conditional security: the security of \href{https://en.wikipedia.org/wiki/RSA_(cryptosystem)}{RSA}, one of the most widely used public-key cryptosystems, rests on the presumed difficulty of factoring large integers. But is factoring really hard? Not with quantum technology. Indeed, RSA, and many other public-key cryptosystems, will become insecure once a quantum computer is built. Admittedly, that day is probably a few years off, but can anyone prove, or give any reliable assurance, that it is? Confidence in the slowness of technological progress is all that the security of our best ciphers now rests on! 
+Is it true? Are we doomed to be deprived of our privacy, no matter how hard we try? If the history of secret communication is any guide, the answer is a resounding ``yes''. There is hardly a shortage of examples illustrating how the most brilliant efforts of code-makers were matched by the ingenuity of code-breakers. Even today, the best that modern cryptography can offer is conditional security: the security of \href{https://en.wikipedia.org/wiki/RSA_(cryptosystem)}{RSA}, one of the most widely used public-key cryptosystems, rests on the presumed difficulty of factoring large integers. But is factoring really hard? Not with quantum technology. Indeed, RSA, and many other public-key cryptosystems, will become insecure once a quantum computer is built. Admittedly, that day is probably a few years off, but can anyone prove, or give any reliable assurance, that it is? Confidence in the slowness of technological progress is all that the security of our best ciphers now rests on!
 
 Not good. And things may be even get worse because nobody has ever managed to prove that factoring is truly hard for classical computers. It is considered to be hard only because many clever people tried and failed to find an efficient algorithm. But by the same token, many clever people tried and failed to prove the Riemann Hypothesis, until it was finally proven to be true by AI. Today, with AI ploughing through the field of mathematical problems we cannot rule out the possibility that AI might one day discover an efficient factoring algorithm as well. Or other crypto-relevant algorithms. So are we doomed to lose our privacy eventually?
 
 Not necessarily. Privacy does not have to be based on computational assumptions. In fact, most conventional methods of encyption rely on information-theoretic security, which guarantees that a message remains secure regardless of the computational power of an adversary. We can even design provably unbreakable ciphers, but there is a catch, we have to solve the so called key distribution problem. When mathematical buzzwords are stripped away, all we need to construct a perfect cipher is shared private randomness---more precisely, a sequence of random bits known as a cryptographic key. Any two parties who share a key---we call them Alice and Bob (not their real names, of course)---can then use it to communicate secretly, employing a simple but perfectly secure encryption method known as the \href{https://ieeexplore.ieee.org/document/6534724}{one-time pad}.
-
 
 \begin{sidebox}
 \textbf{One-time pad.} The one-time pad is as close to a perfect cipher as one can get. The message to be communicated is first written in binary and then encrypted by adding it, bit by bit, to the key. For example, given the key $1100101$ Alice can encrypt her binary message, say $1011100$, by combining each bit of the message with the respective bit of the key, according to the rules of addition modulo $2$, that is, $1+1=0$.
@@ -48,14 +55,13 @@ The resulting cryptogram, $0111001$, can then be publicly transmitted to Bob, wh
 
 There is a snag, however. All one-time pads suffer from a serious practical drawback, known as the \emph{key distribution problem}. Each key bit can be used only once, to encrypt a single message bit. In order to maintain their private communication, Alice and Bob, who may be miles apart, must find a way to keep generating fresh key bits and distributing them between themselves. Solve this key distribution problem, combine it with the one-time pad, and you have constructed a truly unbreakable cipher!
 
-The good news is that it can be done, and one can only be amazed how well quantum physics lends itself to this task. About thirty five years ago I showed that the very tools physicists used to study the indeterminism and nolocality in quantum theory could be adapted to generate secure keys. This work triggered an active field of research which eventually led to what looks at first like an insane and impossible scenario  - devices of unknown or dubious provenance, even those that are manufactured by our enemies, can be safely used to generate secure keys. This is known as \emph{device-independent quantum key distribution}.
+The good news is that it can be done, and one can only be amazed how well quantum physics lends itself to this task. Back in 1991 I showed that the very tools physicists used to study the foundations of quantum theory, namelythe indeterminism and nonlocality, could be adapted to generate secure keys. This work triggered an active field of research which eventually led to what looks at first like an insane and impossible scenario  - devices of unknown or dubious provenance, even those that are manufactured by our enemies, can be safely used to generate secure keys. This is known as \emph{device-independent quantum key distribution}.
 
-To be sure, cryptographic keys can also be generated by other quantum means, for example by sending suitably polarised photons, in so-called prepare-and-measure schemes, such as \href{https://doi.org/10.1016/j.tcs.2014.05.025}{BB84}. However, such schemes tacitly assume that the devices used for preparations and measurements of photons are fully trusted and operate as intended. Users have to rely on certifications from trusted agencies and must ensure that the devices are free from any tampering or hidden flaws. Here we do not want to make such assumptions, we are paranoid about security and we trust no one, so we must take cryptography to an entirely different level.
+To be sure, cryptographic keys can also be generated by other quantum means, for example by sending suitably polarised photons, in so-called prepare-and-measure schemes, such as \href{https://doi.org/10.1016/j.tcs.2014.05.025}{BB84}, proposed by Charles H. Bennett and Gilles Brassard. However, such schemes tacitly assume that the devices used for preparations and measurements of photons are fully trusted and operate as intended. Users have to rely on certifications from trusted agencies and must ensure that the devices are free from any tampering or hidden flaws. Here we do not want to make such assumptions, we are paranoid about security and we trust no one. 
 
+In the device independent scenario, an omniscient adversary, called Eve, is in charge of the key distribution. She prepares two sealed and impregnable devices, and gives one to Alice and one to Bob. The inner working of the devices is unknown to Alice and Bob but they can take them to their respective locations and probe them with randomly and independently chosen binary inputs to which the devices respond with binary outputs. For Alice's and Bob's inputs $x$ and $y$ their devices generate outputs $a$ and $b$, respectively. If in the repetitive use the responses of the two devices show a certain pattern then the output bits can be turned into a secret key.
 
-
-
-\begin{sidebox}
+\begin{sidebox}[nobreak=true]
 \begin{center}
 \includegraphics[scale=0.7]{alicebob.jpg}
 \end{center}
@@ -66,143 +72,118 @@ a\oplus b = xy
 then they generate genuinely unpredictable outcomes which can be turned into a secret key.
 \end{sidebox}
 
-The most secure methods of communication rely on pre-distributed, random and secret sequences of bits, known as cryptographic keys. Any two parties who share the key, we call them Alice and Bob (not their real names, of course), can then use it to communicate secretly. The key bits must be truly random, never reused, and securely delivered to Alice and Bob, which is by no means easy for Alice and Bob may be miles apart. Still, it can be done. 
-
-
-In this more dramatic version, known as the device independent scenario, an omniscient adversary, called Eve, is in charge of the key distribution. She prepares two sealed and impregnable devices, and gives one to Alice and one to Bob. The inner working of the devices is unknown to Alice and Bob but they can take them to their respective locations and probe them with randomly and independently chosen binary inputs to which the devices respond with binary outputs. For Alice's and Bob's inputs x and y their devices generate outputs a and b, respectively. If in the repetitive use the responses of the two devices show a certain pattern then the output bits can be turned into a secret key.
-
 At first this narrative makes no sense. Surely, if Eve manufactured the two devices she must also have pre-programmed them, and hence she would know how they respond to all possible inputs, which, of course, renders the resulting keys insecure. Surprisingly enough, if Alice and Bob prepare their inputs freely, so that Eve does not know in advance which inputs will be chosen in each run, and the devices are kept separated and incommunicado, then some patterns of outputs cannot be pre-programmed. For example, requesting that in each run the outputs are identical for all inputs except when Alice prepares input 1 and Bob prepares input 1, in which case the outputs must be different, that is
 \[
 xy = a\oplus b
 \]
-defeats the coding prowess of any, no matter how powerful, Eve. The best Eve can do in this case is to have this request satisfied in 75\% runs of the devices. Anything more than 75\% indicates outputs that are not pre-programmed or pre-determined and hence unknown to any third party, Eve included. No classical devices can deliver such a correlated performance but quantum devices can, pushing the success rate to roughly 86\%. Thus, if Eve is prepared to offer Alice and Bob quantum devices that beat the 75\% classical limit she has to concede that at least some of the outputs bits will be unknown to her. Alice and Bob infer how much Eve knows about the output bits from the success rate and then, if Eve does not know too much, they can use conventional cryptographic tools to turn the partially secret bits into fewer secret ones, which will then form a cryptographic key.
+defeats the coding prowess of any, no matter how powerful, Eve. 
+
+
+We denote these response functions by $a(x)$ for Alice and $b(y)$ for Bob.
+
+Once the experiment begins, the two boxes cannot communicate, so any correlation between their outputs must come from instructions agreed upon in advance.
+The choice of which function each box implements may vary from round to round. For example, Alice and Bob may share a long sequence of quadruples
+\[
+\lambda =[a(0)\; a(1)\; b(0)\; b(1)],
+\]
+prepared and loaded into their boxes before the experiment begins.
+A shared sequence such as
+\[
+[0\,0\,1\,1],\; [0\,1\,0\,1],\; [0\,0\,0\,0],\; \ldots
+\]
+instructs the boxes as follows: in the first round ($\lambda=[0\,0\,1\,1]$), Alice's box evaluates the constant-$0$ function while Bob's box evaluates the constant-$1$ function; in the second round ($\lambda=[0\,1\,0\,1]$), both boxes output the value of their respective inputs; in the third round ($\lambda=[0\,0\,0\,0]$), both evaluate the constant-$0$ function; and so on.
+For a fixed value of~$\lambda$, the behaviour is entirely deterministic: Alice's box computes the function $a_\lambda(x)$ and Bob's box computes $b_\lambda(y)$.
+
+Now, let us look at the CHSH condition, $a\oplus b = xy$. No pre-programmed boxes can satisfy it in every round, since this would require the simultaneous validity of
+\[
+a(0) = b(0), \qquad a(1) = b(0), \qquad a(0) = b(1), \qquad a(1) \neq b(1).
+\]
+These four conditions can be represented graphically, with blue links for outputs that must agree and an orange link for outputs that must differ,
+\begin{center}
+\begin{tikzpicture}
+  \node[coin] (A0) at (0,0)     {$a(0)$};
+  \node[coin] (A1) at (0,-1.5)  {$a(1)$};
+  \node[coin] (B0) at (2.6,0)   {$b(0)$};
+  \node[coin] (B1) at (2.6,-1.5) {$b(1)$};
+  \draw[agree] (A0) -- (B0);
+  \draw[agree] (A0) -- (B1);
+  \draw[agree] (A1) -- (B0);
+  \draw[disagree] (A1) -- (B1);
+\end{tikzpicture}
+\end{center}
+
+Follow the loop $a(0)\to b(0)\to a(1)\to b(1)\to a(0)$ in the diagram: three links keep the value and one flips it, so we cannot return to where we started with all four conditions intact. Hence, for any pair of deterministic response functions $a(x)$ and $b(y)$, at most three of the four relations can hold; in fact, depending on the choice of $a(x)$ and $b(y)$, either one or three of them do. Because the inputs $x$ and $y$ are chosen uniformly at random, this implies that the winning probability per round is bounded by
+
+\[
+\fbox{$\displaystyle \omega \leq \frac{3}{4}$}
+\]
+This bound does not improve if the deterministic strategies $a_\lambda(x)$ and $b_\lambda(y)$ vary from round to round according to some probability distribution~$p(\lambda)$, since the overall success rate is a convex combination of individual success rates, each at most~$3/4$. Consequently, from Einstein's viewpoint, the fraction of rounds in which the CHSH condition is satisfied cannot exceed~$3/4$. This constraint is the \emph{CHSH inequality}. It is, however, not the way physicists usually present it. The reformulation in terms of games and boxes is relatively recent, and for historical reasons it is customary to work not with the success probability~$\omega$, but with an alternative parameter, denoted~$S$, related to~$\omega$ by
+
+
+The best Eve can do in this case is to have this request satisfied in 75\% runs of the devices. Anything more than 75\% indicates outputs that are not pre-programmed or pre-determined and hence unknown to any third party, Eve included. No classical devices can deliver such a correlated performance but quantum devices can, pushing the success rate to roughly 86\%. Thus, if Eve is prepared to offer Alice and Bob quantum devices that beat the 75\% classical limit she has to concede that at least some of the outputs bits will be unknown to her. Alice and Bob infer how much Eve knows about the output bits from the success rate and then, if Eve does not know too much, they can use conventional cryptographic tools to turn the partially secret bits into fewer secret ones, which will then form a cryptographic key.
+
 
 The key distribution proceeds as follows. Alice and Bob run their devices choosing their inputs randomly, and independently from each other. In each run, once the outputs are registered, Alice and Bob communicate in public, with Eve listening, and reveal their inputs, but not the outputs. The repetitive use of the devices results in two binary output strings, one held by Alice and one by Bob. In a subsequent public communication, again with Eve listening, Alice and Bob agree on a random sample of the recorded runs for which they reveal the outputs. This allows them to estimate the success rate on the data in the fully disclosed runs. If the estimated success rate is below 75\% the key distribution is abandoned, otherwise Alice and Bob turn the remaining undisclosed outputs into a secret key.
 
-Needless to say, proving security under such weak assumptions, with all the nuts and bolts, is considerably more challenging than in the case of trusted devices. Between the two extremes - at the success rate of 75\% Eve may know everything about the key and at 86\% Eve knows nothing - lies an important uncharted twilight zone. Suppose the success rate is 80\% then what? We must put an upper bound on Eve's knowledge for any intermediate success rate, as this determines how Alice and Bob turn their raw output strings into a shorter but secret key. This is not easy.
+Needless to say, proving security under such weak assumptions, with all the nuts and bolts, is considerably more challenging than in the case of trusted devices. Between the two extremes---at a success rate of 75\% Eve may know everything about the key, and at 86\% she knows nothing---lies an important uncharted twilight zone. Suppose the success rate is 80\% then what? We must put an upper bound on Eve's knowledge for any intermediate success rate, as this determines how Alice and Bob turn their raw output strings into a shorter but secret key. This is not easy.
 
-The important technical figure of merit to be evaluated here is called (just in case you want to impress your friends with the mathematical lingo) "the conditional smooth min-entropy", and it should be expressed as a function of the success rate. This quantity determines the length of the final key that can be distilled from a given raw output, but deriving it required considerable mathematical gymnastics. The early results provided an explicit expression for the asymptotic key rate (the ratio between the distillable key length and the length of raw output in the limit of a large number of runs), but the analysis applied only to cases where the devices behaved in the same way in each run, unaffected by the previous or subsequent runs. This is known as the independent and identically distributed (i.i.d.) assumption. At the time even the most fervent advocates of the device independent cryptography had to admit that the result, as neat as it was, had no direct bearing on the device independent scenario, for Eve can manufacture the devices as she sees fit, making successive outputs dependent on what happened in all the previous runs. More recently, the most general case has been finally worked out. It turns out that a realistic device independent scenario can be reduced to the i.i.d. case, showing that Eve cannot do better than making each run of the devices independent from and statistically identical to all other runs. This is of great comfort to both mathematicians and experimentalists for it shows that reasonable key rates can be achieved even in noisy implementations.
+The important technical figure of merit to be evaluated here is called (just in case you want to impress your friends with the mathematical lingo) ``the conditional smooth min-entropy'', and it should be expressed as a function of the success rate. This quantity determines the length of the final key that can be distilled from a given raw output, but deriving it required considerable mathematical gymnastics. The early results provided an explicit expression for the asymptotic key rate (the ratio between the distillable key length and the length of raw output in the limit of a large number of runs), but the analysis applied only to cases where the devices behaved in the same way in each run, unaffected by the previous or subsequent runs. This is known as the independent and identically distributed (i.i.d.) assumption. At the time even the most fervent advocates of the device independent cryptography had to admit that the result, as neat as it was, had no direct bearing on the device independent scenario, for Eve can manufacture the devices as she sees fit, making successive outputs dependent on what happened in all the previous runs. More recently, the most general case has been finally worked out. It turns out that a realistic device independent scenario can be reduced to the i.i.d. case, showing that Eve cannot do better than making each run of the devices independent from and statistically identical to all other runs. This is of great comfort to both mathematicians and experimentalists for it shows that reasonable key rates can be achieved even in noisy implementations.
 
 One should perhaps mention that the device independent scenario does not have to involve untrusted devices. The protocol is more likely to offer an additional security layer to quantum cryptography with trusted devices, protecting against attacks that exploit unintentional flaws in the design. What is crucial here, however, is the assumption that Alice and Bob prepare their respective inputs randomly and independently from each other. If Alice's and Bob's choices were known in advance then Eve can easily pre-program the results and Alice and Bob would foolishly believe that they generated a secret key. However, as long as Alice's and Bob's choices are their own, unknown and unpredictable, then the most mind-boggling cryptographic scheme ever proposed works just fine and can see the light of the day sooner than many of us expected.
 
+\begin{sidebox}
+\textbf{Hidden variables.} Quantum mechanics is not deterministic in the following sense: if we prepare two identical systems in the same state and perform the same measurement on each, the results of the measurements may not be the same. This indeterminism is intrinsic because, according to quantum mechanics, the initial quantum states were truly identical. Einstein did not agree with this view and claimed that the two systems, although described by the same quantum state, were not truly identical. He argued that the quantum state of a system does not completely describe it; there are additional, ``hidden'' variables missing from the quantum state. Had we known these variables and how to interpret them, we would have been able to predict the exact results of any measurement.
 
+As a simple example, consider a photon impinging on a beam-splitter.
+The experiment is repeated many times, and each time the whole set-up%
+---the photon, the beam-splitter, and the detectors---is prepared in
+the same way.
+\begin{center}
+\begin{tikzpicture}[thick]
+  \fill (-2,0) circle (1.2mm);                           % photon
+  \draw[->] (-1.8,0) -- (-0.8,0);  \draw (-0.8,0) -- (2,0);    % incoming, transmitted
+  \draw[->] (0,0) -- (0,1.1);      \draw (0,1.1) -- (0,2);     % reflected
+  \draw[fill=gray!30,rotate=45] (-0.5,-0.06) rectangle (0.5,0.06); % beam-splitter
+  \draw[fill=white] (2,-0.3) rectangle (2.6,0.3) node[midway] {$T$};
+  \draw[fill=white] (-0.3,2) rectangle (0.3,2.6) node[midway] {$R$};
+\end{tikzpicture}
+\end{center}
+Yet identical preparations can lead to different outcomes: the photon
+is sometimes reflected and detected at $R$, sometimes transmitted and
+detected at $T$. Is the quantum description incomplete? Perhaps the
+preparations are not truly identical?
+\end{sidebox}
 
+The most secure methods of communication rely on pre-distributed, random and secret sequences of bits, known as cryptographic keys. Any two parties who share the key, we call them Alice and Bob (not their real names, of course), can then use it to communicate secretly. The key bits must be truly random, never reused, and securely delivered to Alice and Bob, which is by no means easy for Alice and Bob may be miles apart. Still, it can be done.
 
 Enter quantum entanglement.
 
 Two distinct particles, for example two photons, may form an entangled state in which they respond to measurements, carried out on each of them separately, in a very coordinated manner. They behave as if they were magically linked, and the link persists even when the particles are far apart and there is not enough time for any signal to pass between them to coordinate their responses. This behaviour, which we shall describe in detail later, cannot be explained by the common causes responsible for the everyday correlations we are accustomed to. While intuitively baffling, quantum entanglement is a direct consequence of the mathematical formalism of quantum theory, and was predicted long before the technology existed to observe it (\href{https://doi.org/10.1017/S0305004100013554}{Schrödinger}, 1935). Today entangled particles are routinely generated in laboratories all over the world and their remarkable properties are the subject of intense research. And they can be put to good use too. Given a sufficient supply of perfectly entangled particles---pay attention now---Alice and Bob can choose measurements which make two identical and random strings of bits pop up at their respective locations, ready to be transformed into cryptographic keys. Moreover, they can run a simple statistical test that reveals any attempt at eavesdropping on the key.
 
-
-
-%%% ====================================================================
-\section*{Wiesner's money}
-
-The story begins, as many good stories do, with a rejected paper.
-Around 1970 Stephen Wiesner, then a graduate student at Columbia,
-wrote a manuscript called ``Conjugate coding''. It was turned down and
-gathered dust for more than a decade before it was finally published
-in 1983.
-% NOTE: Check dates: written c.\ 1968--70; SIGACT News 15(1), 78 (1983).
-
-Wiesner's idea was quantum money: banknotes that cannot be forged.
-Each note would carry a serial number and a sequence of tiny quantum
-systems---think of them as photons---each prepared in one of two
-``conjugate'' ways. A photon might be polarised either
-vertically/horizontally or diagonally, and its value encoded in one of
-these two ways chosen at random. The bank keeps a record of which way
-each photon was prepared. A forger does not.
-
-Here is the quantum catch. If you measure a photon in the wrong way,
-you not only get a random answer, you also disturb it, irreversibly.
-And you cannot simply copy an unknown quantum state and study the
-copies at leisure---that is forbidden by the laws of quantum
-mechanics (the ``no-cloning'' theorem, as it was later named). So a
-forger trying to read the note in order to duplicate it inevitably
-damages it, and the bank, checking each photon in the right way, will
-notice.
-
-Quantum money was decades ahead of the technology---storing photons
-on a banknote is still impractical---but the principle was profound:
-the laws of physics, rather than the difficulty of a mathematical
-problem, could protect information.
-
-%%% ====================================================================
-\section*{BB84: from money to keys}
-
-Wiesner's idea found its practical form through Charles Bennett at IBM
-and Gilles Brassard at the University of Montreal. In 1984 they took
-conjugate coding and applied it not to banknotes but to the problem at
-the heart of all cryptography: how do two distant parties, Alice and
-Bob, come to share a secret key?
-
-In their protocol, now known as BB84, Alice sends Bob a stream of
-single photons, each polarised in one of Wiesner's two conjugate ways,
-chosen at random. Bob measures each photon, also choosing his way of
-measuring at random. Afterwards they tell each other, publicly, which
-\emph{ways} they used---but not the results. Whenever they happened
-to choose the same way, Bob's result matches Alice's bit; those bits
-become the key. The rest is discarded.
-
-An eavesdropper, Eve, who intercepts the photons faces Wiesner's
-forger's dilemma: she does not know which way each photon was prepared,
-so her measurements disturb some of them. Alice and Bob sacrifice a
-sample of their key to compare publicly; if the error rate is low
-enough, they can distil a shorter key that Eve knows essentially
-nothing about. If it is too high, they abandon it. Either way, they
-are never fooled.
-
-This was a beautiful result, and it has since been proved secure in
-the strongest sense. But it comes with fine print. The security proof
-assumes that Alice's and Bob's equipment does exactly what the
-blueprint says: that Alice's source really emits single photons in
-precisely the intended states, and that Bob's detectors really measure
-what they are supposed to measure. In practice, real devices leak. The
-history of commercial quantum cryptography includes a string of
-ingenious ``quantum hacking'' attacks---blinding detectors with
-bright light, exploiting tiny timing differences---that did not break
-quantum mechanics, but did break the devices.
-% NOTE: Cite e.g.\ Lydersen et al., Nature Photonics 4, 686 (2010).
-
-You have to trust the hardware. And trusting hardware means trusting
-whoever built it.
-
-%%% ====================================================================
-\section*{E91: bringing in Bell}
-
-In 1991, as a young student in Oxford, I proposed a rather different
-approach. It
-% NOTE: Tone of first-person here---keep or depersonalise?
-was not based on conjugate coding but on entanglement and on one of
-the deepest results in twentieth-century physics: Bell's theorem.
-
-In the E91 protocol a source produces pairs of entangled particles and
-sends one of each pair to Alice and the other to Bob. Entangled
-particles are correlated in a way that has no counterpart in everyday
-life. Alice and Bob each measure their particle, choosing at random
-among several possible measurements. When their choices match, their
-results are perfectly correlated, and those results become the key.
-
-The essential trick is what they do with the other results. They use
-them to test a Bell inequality. In 1964 John Bell showed that if the
-results of measurements were fixed in advance---written down, so to
-speak, in some hidden instruction sheet carried by each particle---then the correlations between Alice's and Bob's results could never
-exceed a certain limit. Quantum mechanics predicts, and experiments
-confirm, that entangled particles exceed it.
-
-\begin{sidebox}
-\textbf{Bell's limit in one line.}\quad Let Alice choose between two
-measurements $A_1, A_2$ and Bob between $B_1, B_2$, each with outcomes
-$\pm1$. Form the combination
-\[
-  S = \langle A_1B_1\rangle + \langle A_1B_2\rangle
-    + \langle A_2B_1\rangle - \langle A_2B_2\rangle .
-\]
-If the outcomes are written in advance---that is, if anyone, Eve
-included, \emph{could} know them---then $|S|\le 2$. Entangled
-particles can reach $S=2\sqrt2\approx 2.83$. Observing $S>2$ certifies
-that the outcomes did not exist before they were measured; the closer
-to $2\sqrt2$, the less anyone else can know about them.
-\end{sidebox}
+Here are a few rounds of the Bell experiment. Each column is one round: Alice's output is entered in the row of her input $x$, and Bob's in the row of his input $y$. The CHSH condition is satisfied in all rounds except the four marked by the shaded cells.
+\newlength{\bellcol}\settowidth{\bellcol}{$\;x\!=\!0\;$}
+\newlength{\belldata}\setlength{\belldata}{1.2em}
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{\bellcol}|*{17}{>{\centering\arraybackslash}p{\belldata}|}c|}
+        \hline
+ \centering$x\!=\!0$&  &   &   & 1 & \cellcolor{lightgray}1 &\cellcolor{lightgray} & 1 & 0 &   &  \cellcolor{lightgray}  & 0 & 0 &  \cellcolor{lightgray}0 & 1 &  &   & 0 &$\ldots$\\
+        \hline
+\centering$x\!=\!1$ & 1 & 1 & 0 &  &\cellcolor{lightgray} &\cellcolor{lightgray}0  &   &   & 1 &  \cellcolor{lightgray}1 &   &   &  \cellcolor{lightgray}  &   & 0 & 0 &   &$\ldots$ \\
+        \hline
+        \multicolumn{19}{c}{}\\[-4pt]
+        \hline
+ \centering$y\!=\!0$ & 1 &   &   & 1 &  \cellcolor{lightgray}  &   \cellcolor{lightgray} &   & 0 & 1 &  \cellcolor{lightgray}0 &   & 0 &  \cellcolor{lightgray}1 &  & 0 &   & 0 &$\ldots$\\
+        \hline
+ \centering$y\!=\!1$&  & 0 & 1 &  &  \cellcolor{lightgray}0 &  \cellcolor{lightgray}0 & 1 &   &   & \cellcolor{lightgray}   & 0 &   &   \cellcolor{lightgray} & 1 &   & 1 &  &$\ldots$\\
+        \hline
+        \multicolumn{19}{c}{}\\[2pt]
+        \hline
+ \centering\scriptsize CHSH & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ &$\ldots$\\
+        \hline
+\end{tabular}
+\end{center}
+After many rounds Alice and Bob tally up their wins and losses and compute the success rate, $\omega$---the fraction of rounds in which the CHSH condition was satisfied.  Naturally, they would like $\omega$ to be as large as possible, ideally equal to~$1$.  So the question is: can the two devices be cleverly designed and pre-programmed so that Alice and Bob win \emph{every} round?
 
 Now think about what that means for an eavesdropper. If Eve knew the
 results in advance, that knowledge would itself be a kind of
