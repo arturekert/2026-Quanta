@@ -39,7 +39,7 @@ Is it true? Are we doomed to be deprived of our privacy, no matter how hard we t
 
 Not good. And things may be even get worse because nobody has ever managed to prove that factoring is truly hard for classical computers. It is considered to be hard only because many clever people tried and failed to find an efficient algorithm. But by the same token, many clever people tried and failed to prove the Riemann Hypothesis, until it was finally proven to be true by AI. Today, with AI ploughing through the field of mathematical problems we cannot rule out the possibility that AI might one day discover an efficient factoring algorithm as well. Or other crypto-relevant algorithms. So are we doomed to lose our privacy eventually?
 
-Not necessarily. Privacy does not have to be based on computational assumptions. In fact, most conventional methods of encyption rely on information-theoretic security, which guarantees that a message remains secure regardless of the computational power of an adversary. We can even design provably unbreakable ciphers, but there is a catch, we have to solve the so called key distribution problem. When mathematical buzzwords are stripped away, all we need to construct a perfect cipher is shared private randomness---more precisely, a sequence of random bits known as a cryptographic key. Any two parties who share a key---we call them Alice and Bob (not their real names, of course)---can then use it to communicate secretly, employing a simple but perfectly secure encryption method known as the \href{https://ieeexplore.ieee.org/document/6534724}{one-time pad}.
+Not necessarily. Privacy does not have to be based on computational assumptions. In fact, most conventional methods of encyption rely on information-theoretic security, which guarantees that a message remains secure regardless of the computational power of an adversary. We can even design provably unbreakable ciphers. When mathematical buzzwords are stripped away, all we need to construct a perfect cipher is shared private randomness---more precisely, a sequence of random bits known as a cryptographic key. Any two parties who share a key---we call them Alice and Bob (not their real names, of course)---can then use it to communicate secretly, employing a simple but perfectly secure encryption method known as the \href{https://ieeexplore.ieee.org/document/6534724}{one-time pad}.
 
 \begin{sidebox}
 \textbf{One-time pad.} The one-time pad is as close to a perfect cipher as one can get. The message to be communicated is first written in binary and then encrypted by adding it, bit by bit, to the key. For example, given the key $1100101$ Alice can encrypt her binary message, say $1011100$, by combining each bit of the message with the respective bit of the key, according to the rules of addition modulo $2$, that is, $1+1=0$.
@@ -76,25 +76,7 @@ At first this narrative makes no sense. Surely, if Eve manufactured the two devi
 \[
 xy = a\oplus b
 \]
-defeats the coding prowess of any, no matter how powerful, Eve. 
-
-
-We denote these response functions by $a(x)$ for Alice and $b(y)$ for Bob.
-
-Once the experiment begins, the two boxes cannot communicate, so any correlation between their outputs must come from instructions agreed upon in advance.
-The choice of which function each box implements may vary from round to round. For example, Alice and Bob may share a long sequence of quadruples
-\[
-\lambda =[a(0)\; a(1)\; b(0)\; b(1)],
-\]
-prepared and loaded into their boxes before the experiment begins.
-A shared sequence such as
-\[
-[0\,0\,1\,1],\; [0\,1\,0\,1],\; [0\,0\,0\,0],\; \ldots
-\]
-instructs the boxes as follows: in the first round ($\lambda=[0\,0\,1\,1]$), Alice's box evaluates the constant-$0$ function while Bob's box evaluates the constant-$1$ function; in the second round ($\lambda=[0\,1\,0\,1]$), both boxes output the value of their respective inputs; in the third round ($\lambda=[0\,0\,0\,0]$), both evaluate the constant-$0$ function; and so on.
-For a fixed value of~$\lambda$, the behaviour is entirely deterministic: Alice's box computes the function $a_\lambda(x)$ and Bob's box computes $b_\lambda(y)$.
-
-Now, let us look at the CHSH condition, $a\oplus b = xy$. No pre-programmed boxes can satisfy it in every round, since this would require the simultaneous validity of
+defeats the coding prowess of any, no matter how powerful, Eve. No pre-programmed boxes can satisfy it in every round, since this would require the simultaneous validity of
 \[
 a(0) = b(0), \qquad a(1) = b(0), \qquad a(0) = b(1), \qquad a(1) \neq b(1).
 \]
