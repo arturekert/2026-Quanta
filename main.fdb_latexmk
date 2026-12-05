@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1796440062 "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" "main.pdf" "main" 1796440063 0
-  "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" 1796440062 37410 04ef360d75bbb080337b30629edf9254 ""
+["pdflatex"] 1796440378 "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" "main.pdf" "main" 1796440379 0
+  "/Users/arturekert/Documents/Prose/2026 Quanta/main.tex" 1796440377 37427 1c1fcd549bb9fa292c67f5474ad7055a ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2023/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -180,9 +180,9 @@
   "/usr/local/texlive/2023/texmf.cnf" 1678822455 577 1b2b1af17af2508fb20dd85783af4050 ""
   "figures//alicebob-tinted.jpg" 1796375685 49154 a343ebdcfab2a710e240357a3a739fb8 ""
   "figures//raritytapster.jpg" 1796362974 182024 2e08682d4f7184d62fe20a8c8667a7e2 ""
-  "main.aux" 1796440063 1294 be99c9a53fdd01c3143b1d5933fcf36b "pdflatex"
-  "main.out" 1796440063 918 868ec65156e1aed257dba520ec415d79 "pdflatex"
-  "main.tex" 1796440062 37410 04ef360d75bbb080337b30629edf9254 ""
+  "main.aux" 1796440379 1397 93c8a85d556454bc3a7f75ff88b527c2 "pdflatex"
+  "main.out" 1796440379 997 b33d1f1860e16158ead9e7f27a1ab95c "pdflatex"
+  "main.tex" 1796440377 37427 1c1fcd549bb9fa292c67f5474ad7055a ""
   (generated)
   "main.aux"
   "main.log"
