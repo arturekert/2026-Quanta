@@ -80,6 +80,19 @@
 
 \begin{document}
 \maketitle
+As our digital lives become increasingly intertwined with powerful AI systems, the question of privacy takes on a new urgency. How can we ensure that our credit-card transactions, life savings and medical records are still safe in an era where both AI and quantum computing threaten traditional cryptographic methods?  Why are they vulnerable in the first place? The answer lies in the mathematical foundations of modern cryptography. There are various ways of protecting information but a significant chunk of them relies on mathematical problems that are believed to be hard. Here "believed" is the key word.  Take, for example, RSA, one of the most widely used public-key cryptosystems, named after its inventors Ronald Rivest, Adi Shamir and Leonard Adleman. Its security rests on the presumed difficulty of factoring large integers. It is easy to see right away that, say $15$ is equal $3$ times $5$, it takes a bit longer to figure out that $143$ is equal $11$ times $13$, and evn longer to decompose a four digit number. Each time you add a digit the execution time almost doubles. As the number of digits grow larger, the task of factoring takes exponentially more time. This is what we mean by a hard problem. The snag is nobody has ever managed to prove that factoring is truly hard. It is considered hard only because many clever people have tried and failed to find an efficient algorithm. Moreover, it is not hard for quantum computers. For quantum algorithms, such as Shor's algorithm, the scaling is polynomial rather than exponential, which is considered efficient. This means thatRSA, along with many other public-key cryptosystems, will become insecure once a sufficiently large quantum computer is built. Admittedly, that day is probably still some years off---but can anyone prove, or offer any reliable assurance, that it is? Confidence in the slowness of technological progress is all that the security of our best ciphers now rests on!
+
+
+
+
+
+In fact, things may get even worse. 
+
+
+
+
+
+Now quantum computers and AI enter the game, and they may yet show that some of these survivors are not as secure as we once believed.
 It is not often that mathematical conundrums make the headlines---and even less often that your aunt calls to ask whether her credit-card transactions, life savings and medical records are still safe from that monster AI, poised to devour every secret and replace us at the top of the food chain. ``The monster you lot have been building,'' she says, her finger pointing in the general direction of me and my colleagues, ``the monster you have lost control of, is now upon us, and there is no telling what it might do next.'' My aunt may have overdosed on Mary Shelley, but she is genuinely worried---and she has a point. Do cryptographers have an answer, some new tricks up their sleeves to protect our privacy? Or are we all doomed?
 
 The reassuring answer is that there are many techniques available to safeguard our privacy, ranging from conventional improvements of existing cryptographic protocols to more radical methods, including those based on the principles of quantum mechanics. If you are really paranoid about security and privacy, you might want to pay attention to these developments, especially to device-independent cryptographic schemes. They offer essentially perfect, unbreakable ciphers under minimal assumptions. Yes, there are always some assumptions, for nothing can protect users against their own negligence or stupidity.
