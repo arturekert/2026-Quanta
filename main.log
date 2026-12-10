@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2024.2.15)  8 DEC 2026 20:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2024.2.15)  10 DEC 2026 11:55
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -627,34 +627,34 @@ LaTeX Font Info:    External font `cmex10' loaded for size
  [1
 
 {/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [2]
-<figures//alicebob-tinted.jpg, id=34, 545.03625pt x 185.69376pt>
+<figures//alicebob-tinted.jpg, id=25, 545.03625pt x 185.69376pt>
 File: figures//alicebob-tinted.jpg Graphic file (type jpg)
 <use figures//alicebob-tinted.jpg>
-Package pdftex.def Info: figures//alicebob-tinted.jpg  used on input line 111.
+Package pdftex.def Info: figures//alicebob-tinted.jpg  used on input line 106.
 (pdftex.def)             Requested size: 386.31708pt x 131.6168pt.
- [3] [4 <./figures//alicebob-tinted.jpg>] [5]
-<figures//raritytapster.jpg, id=64, 658.71094pt x 381.67593pt>
+ [3 <./figures//alicebob-tinted.jpg>] [4] [5]
+<figures//raritytapster.jpg, id=50, 658.71094pt x 381.67593pt>
 File: figures//raritytapster.jpg Graphic file (type jpg)
 <use figures//raritytapster.jpg>
-Package pdftex.def Info: figures//raritytapster.jpg  used on input line 168.
+Package pdftex.def Info: figures//raritytapster.jpg  used on input line 155.
 (pdftex.def)             Requested size: 364.19667pt x 211.02895pt.
  [6 <./figures//raritytapster.jpg>] [7] [8{/usr/local/texlive/2023/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5C38CD20B8C444742266C6F4C3F6797B;313.
+(rerunfilecheck)             Checksum: FB069B95E5F0B0CFC2F70BF708BDBC23;114.
  ) 
 Here is how much of TeX's memory you used:
- 23506 strings out of 476025
- 451918 string characters out of 5790017
+ 23404 strings out of 476025
+ 449941 string characters out of 5790017
  1866388 words of memory out of 5000000
- 43404 multiletter control sequences out of 15000+600000
- 529460 words of font info for 138 fonts, out of 8000000 for 9000
+ 43311 multiletter control sequences out of 15000+600000
+ 528500 words of font info for 134 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,6n,80p,2101b,710s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfcc1000.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb>
-Output written on main.pdf (8 pages, 475407 bytes).
+ 84i,6n,80p,2101b,440s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfbx1440.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></usr/local/texlive/2023/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb>
+Output written on main.pdf (8 pages, 464325 bytes).
 PDF statistics:
- 156 PDF objects out of 1000 (max. 8388607)
- 117 compressed objects within 2 object streams
- 13 named destinations out of 1000 (max. 500000)
- 30767 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 138 PDF objects out of 1000 (max. 8388607)
+ 101 compressed objects within 2 object streams
+ 11 named destinations out of 1000 (max. 500000)
+ 28703 words of extra memory for PDF output out of 29859 (max. 10000000)
 
