@@ -1,46 +1,18 @@
-%%% Privacy for the paranoid ones -- popular article for Quanta Magazine.
-%%% Compile with pdflatex (latexmk -pdf main). Images live in figures/.
-%%% Editorial notes are kept as % NOTE: comments or as visible \com{...} asides.
+% Privacy for the paranoid ones -- popular article for Quanta Magazine.
+% Compile with pdflatex (latexmk -pdf main). Images live in figures/.
 
 \documentclass[a4paper,11pt]{article}
 
-%%% ---- Packages --------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{mdframed}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
 
 \graphicspath{{figures/}}
 
-%%% ---- Macros & styles -------------------------------------------------
-% Editorial aside, shown in grey while drafting.
-% To hide all asides: \renewcommand{\com}[1]{}
-\newcommand{\com}[1]{{\color{gray}[\emph{Note:} #1]}}
-
-% Shaded side box for technical asides.
-\newmdenv[linecolor=teal,linewidth=1pt,backgroundcolor=teal!5,
-  innerleftmargin=12pt,innerrightmargin=12pt,
-  innertopmargin=10pt,innerbottommargin=10pt,
-  skipabove=12pt,skipbelow=12pt]{sidebox}
-
-% Marginal remark: a thin rule on the left, no frame, smaller type.
-\newmdenv[topline=false,bottomline=false,rightline=false,
-  linecolor=teal,linewidth=1.5pt,
-  leftmargin=1.5em,rightmargin=1.5em,
-  innerleftmargin=10pt,innerrightmargin=0pt,
-  innertopmargin=2pt,innerbottommargin=2pt,
-  skipabove=10pt,skipbelow=10pt,
-  font=\small\itshape]{remark}
-
-% DOI / URL helpers for the reference list.
-\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
-\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-
-%%% ---- Front matter ----------------------------------------------------
 \title{Privacy for the paranoid ones}
 \author{Artur Ekert}
 \date{Draft, \today}
@@ -48,25 +20,27 @@
 \begin{document}
 \maketitle
 
-As our digital lives become ever more intertwined with powerful AI systems, the question of privacy takes on a new urgency. Are our credit-card transactions, life savings and medical records still safe in an era when both superhuman AI and quantum computing threaten traditional cryptographic methods? And why are these methods vulnerable in the first place? The answer lies in the mathematical foundations of modern cryptography. For thousands of years people have been perfecting ways of protecting information. From the Scytale of ancient Sparta to the Enigma machine of World War II, the history of cryptography is full of brilliant ideas, ingenious contraptions and even more ingenious ways of breaking them. Today the gears and rotors have given way to mathematics, and much of what protects us rests on mathematical problems that are believed to be hard. Here ``hard'' requires some explanation, but the key word is ``believed''.
+As our digital lives become ever more intertwined with powerful AI systems, the question of privacy takes on a new urgency. Are our credit-card transactions, life savings and medical records still safe in an era when both superhuman AI and quantum computing threaten traditional cryptographic methods? And why are these methods vulnerable in the first place? The answer lies in the mathematical foundations of modern cryptography. For thousands of years people have been perfecting ways of protecting information. From the \href{https://en.wikipedia.org/wiki/Scytale}{Scytale} of ancient Sparta to the \href{https://en.wikipedia.org/wiki/Enigma_machine}{Enigma machine} of World War II, the history of cryptography is full of brilliant ideas, ingenious contraptions and even more ingenious ways of breaking them. Today the gears and rotors have given way to mathematics, and much of what protects us rests on mathematical problems that are believed to be hard. Here ``hard'' requires some explanation, but the key word is ``believed''.
 
-Take, for example, RSA, one of the most widely used public-key cryptosystems, named after its inventors Ronald Rivest, Adi Shamir and Leonard Adleman~\cite{RSA1978}. Its security rests on the presumed difficulty of factoring large integers. You can see at a glance that $15$ is $3$ times $5$; it takes a little longer to work out that $143$ is $11$ times $13$, and longer still to decompose a four-digit number. With every extra digit the task becomes harder: as the numbers grow, the number of computational steps, and hence the time, needed to factor them grows exponentially, or nearly so. This is what we mean by a hard problem. The snag is that nobody has ever managed to prove that factoring is truly hard. It is considered hard only because many clever people have tried, and failed, to find an efficient algorithm. Now AI has joined the fray, and some mathematical problems that were once considered hard may turn out not to be. And if any of them happen to be of cryptographic relevance, we have a real problem on our hands.
+Take, for example, \href{https://doi.org/10.1145/359340.359342}{RSA}, one of the most widely used public-key cryptosystems, named after its inventors Ronald Rivest, Adi Shamir and Leonard Adleman. Its security rests on the presumed difficulty of factoring large integers. You can see at a glance that $15$ is $3$ times $5$; it takes a little longer to work out that $143$ is $11$ times $13$, and longer still to decompose a four-digit number. With every extra digit the task becomes harder: as the numbers grow, the number of computational steps, and hence the time, needed to factor them grows exponentially, or nearly so. This is what we mean by a hard problem. The snag is that nobody has ever managed to prove that factoring is truly hard. It is considered hard only because many clever people have tried, and failed, to find an efficient algorithm. Now AI has joined the fray, and some mathematical problems that were once considered hard may turn out not to be. If any of them happen to be of cryptographic relevance, we have a real problem on our hands.
 
-There is more to it. Information is physical, and computation is a physical process; hence what we can compute, and how efficiently, depends on the laws of physics. Discover new physics and you may discover new ways of computing. Quantum physics is a case in point: we know that factoring is not hard for quantum computers. Quantum computers have a larger set of instructions at their disposal, allowing them to perform operations that have no classical counterpart, such as ``\dots and now take a superposition of $7$ and $42$''. A larger set of instructions opens up the possibility of completely new, inherently quantum algorithms, some of which may be more efficient than any classical algorithm. In 1994 Peter Shor discovered such an algorithm for factoring integers~\cite{Shor1994}: its running time grows only polynomially with the number of digits, which is considered efficient. This means that RSA, along with many other public-key cryptosystems, will become insecure once a sufficiently large quantum computer is built. Admittedly, that day is probably still some years off---but can anyone prove, or offer any reliable assurance, that it is? And since encrypted messages can be recorded today and decrypted tomorrow, the question is not only when that day comes, but how long our secrets need to stay secret. Confidence in the slowness of technological progress is all that the security of many of our ciphers now rests on!
+There is more to it. \href{https://doi.org/10.1063/1.881299}{Information is physical}, as Rolf Landauer liked to remind us, and computation is a physical process; hence what we can compute, and how efficiently, depends on the laws of physics. Discover new physics and you may discover new ways of computing. Quantum physics is a case in point: we know that factoring is not hard for quantum computers. Quantum computers have a larger set of instructions at their disposal, allowing them to perform operations that have no classical counterpart, such as ``\dots and now take a superposition of $7$ and $42$''. A larger set of instructions opens up the possibility of completely new, inherently quantum algorithms, some of which may be more efficient than any classical algorithm. In 1994 Peter Shor discovered \href{https://doi.org/10.1109/SFCS.1994.365700}{such an algorithm for factoring integers}: its running time grows only polynomially with the number of digits, which is considered efficient. This means that RSA, along with many other public-key cryptosystems, will become insecure once a sufficiently large quantum computer is built. Admittedly, that day is probably still some years off---but can anyone prove, or offer any reliable assurance, that it is? And since encrypted messages can be recorded today and decrypted tomorrow, the question is not only when that day comes, but how long our secrets need to stay secret. Confidence in the slowness of technological progress is all that the security of many of our ciphers now rests on!
 
-The quantum threat has been understood and digested by the cryptographic community for some time. Researchers have been developing quantum-resistant algorithms, often referred to as post-quantum cryptography, which are designed to remain secure even against powerful quantum computers; in 2024 NIST published the first such standards~\cite{NISTPQC2024}. The trouble is that we still do not have an in-depth understanding of the power of quantum computation---of what it can, and cannot, do.
+The quantum threat has been understood and digested by the cryptographic community for some time. Researchers have been developing quantum-resistant algorithms, often referred to as post-quantum cryptography, which are designed to remain secure even against powerful quantum computers; in 2024 the US National Institute of Standards and Technology (NIST) published \href{https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards}{the first such standards}. The trouble is that we still do not have an in-depth understanding of the power of quantum computation---of what it can, and cannot, do.
 
-To be sure, we know a lot, but there are still many unknowns. Quantum algorithms are essentially probabilistic, but the probabilities are computed in a quantum way: by playing with complex numbers called amplitudes, and then squaring their magnitudes to obtain probabilities. When a quantum computer follows several computational paths at once, the amplitudes of all the paths leading to the same outcome add up, and the probability of that outcome is the squared magnitude of the sum. This is not the same as the sum of the squared magnitudes: there are extra cross terms, which physicists call interference terms, and they can be positive or negative. This makes it possible to amplify the probabilities of some outcomes by what physicists call constructive interference, while suppressing others through destructive interference. Used on its own, with no regard for the structure of the problem, this trick gives at most a quadratic speed-up, as in Lov Grover's search algorithm~\cite{Grover1996}. Anything more requires insight into the mathematical structure of the problem, and this is where we are on shakier ground: we cannot say for sure which mathematical features make a problem amenable to a genuine quantum advantage, such as the exponential speed-up of Shor's factoring algorithm. Is it periodicity, or some group-theoretic property, that the quantum algorithm exploits? We do not really know. In fact, given the steady progress in finding good classical algorithms, it is possible that for many problems of practical interest all we can hope for is this modest quadratic speed-up. That would be disappointing for quantum enthusiasts like myself, but it cannot be excluded. Either way, the bottom line is this: come up with a mathematical problem that looks hard for quantum computers today, such as finding short vectors in high-dimensional lattices, and you may wake up tomorrow to find that a new quantum algorithm has rendered it easy. Indeed, some of the proposed post-quantum schemes have already been broken---and by classical algorithms at that. In 2022 SIKE, one of the candidates still in the running in the competition organised by the US National Institute of Standards and Technology (NIST) to select new post-quantum standards, fell to an attack that recovered its secret key in about an hour on a single core of an ordinary computer~\cite{CastryckDecru2022}. And here, too, AI may soon find shortcuts that have eluded human ingenuity.
+To be sure, we know a lot, but there are still many unknowns. Quantum algorithms are essentially probabilistic, but the probabilities are computed in a quantum way: by playing with complex numbers called amplitudes, and then squaring their magnitudes to obtain probabilities. When a quantum computer follows several computational paths at once, the amplitudes of all the paths leading to the same outcome add up, and the probability of that outcome is the squared magnitude of the sum. This is not the same as the sum of the squared magnitudes: there are extra cross terms, the so-called interference terms, and they can be positive or negative. This makes it possible to amplify the probabilities of some outcomes by constructive interference, while suppressing others through destructive interference. Used on its own, with no regard for the structure of the problem, this trick gives at most a quadratic speed-up, as in Lov Grover's \href{https://doi.org/10.1145/237814.237866}{search algorithm}. Anything more requires insight into the mathematical structure of the problem, and this is where we are on shakier ground: we cannot say for sure which mathematical features make a problem amenable to a genuine quantum advantage, such as the exponential speed-up of Shor's factoring algorithm. Is it periodicity, or some group-theoretic property, that the quantum algorithm exploits? We do not really know. In fact, given the steady progress in finding good classical algorithms, it is possible that for many problems of practical interest all we can hope for is this modest quadratic speed-up. That would be disappointing for quantum enthusiasts like myself, but it cannot be excluded. Either way, the bottom line is this: come up with a mathematical problem that looks hard for quantum computers today, such as finding short vectors in high-dimensional lattices, and you may wake up tomorrow to find that a new quantum algorithm has rendered it easy. Indeed, some of the proposed post-quantum schemes have already been broken---and by classical algorithms at that. In 2022 SIKE, one of the candidates still in the running in the NIST competition, fell to \href{https://eprint.iacr.org/2022/975}{an attack} that recovered its secret key in about an hour on a single core of an ordinary computer. And here, too, AI may soon find shortcuts that have eluded human ingenuity.
 
-Are we, then, doomed to a future in which our secrets are perpetually at risk, vulnerable to the combined forces of AI and quantum computing? Not necessarily. For one thing, there is a reasonable hope that some, if not most, of the cryptographically relevant problems will withstand both classical and quantum attacks, perhaps after some tweaking of their parameters. Of course, this hope is contingent on our continued ability to identify and understand hard problems, and to build on them cryptographic schemes that can withstand both AI-driven and quantum attacks. Here AI may well fight on both sides of the barricade, helping code-breakers and code-makers alike. But if hope is not something you want to base your privacy on, you must look for ciphers that do not rely on the presumed hardness of mathematical problems at all. There are many such techniques, and there is something for everyone. For those who are really paranoid about security there is quantum cryptography, in particular its device-independent version. Isn't it curious that what quantum physics takes away in the form of quantum computation, it gives back in the form of quantum cryptography, offering new ways of communicating securely that no computer, classical or quantum, can break? 
+Are we, then, doomed to a future in which our secrets are perpetually at risk, vulnerable to the combined forces of AI and quantum computing? Not necessarily. For one thing, there is a reasonable hope that some, if not most, of the cryptographically relevant problems will withstand both classical and quantum attacks, perhaps after some tweaking of their parameters. Of course, this hope is contingent on our continued ability to identify and understand hard problems, and to build sound cryptographic schemes on them. Here AI may well fight on both sides of the barricade, helping code-breakers and code-makers alike. But if hope is not something you want to base your privacy on, you must look for ciphers that do not rely on the presumed hardness of mathematical problems at all. There are many such techniques, and there is something for everyone. For those who are really paranoid about security there is quantum cryptography, in particular its device-independent version. Isn't it curious that what quantum physics takes away in the form of quantum computation, it gives back in the form of quantum cryptography, offering new ways of communicating securely that no computer, classical or quantum, can break?
 
-When the mathematical buzzwords are stripped away, all we need to construct an almost perfect cipher is shared private randomness---more precisely, a sequence of random bits known as a cryptographic key. Any two parties who share a key---we call them Alice and Bob (not their real names, of course)---can then use it to communicate secretly, for example by employing a simple but provably secure encryption method known as the one-time pad~\cite{Shannon1949}. There is a snag, however. All one-time pads suffer from a serious practical drawback, known as the \emph{key distribution problem}. Each key bit can be used only once, to encrypt a single message bit. In order to maintain their private communication, Alice and Bob, who may be miles apart, must find a way to keep generating fresh key bits and distributing them between themselves. Solve this key distribution problem, combine it with the one-time pad, and you have constructed a truly unbreakable cipher!
+When the mathematical buzzwords are stripped away, all we need to construct an almost perfect cipher is shared private randomness---more precisely, a sequence of random bits known as a cryptographic key. Any two parties who share a key---we call them Alice and Bob (not their real names, of course)---can then use it to communicate secretly, for example by employing a simple encryption method known as the \href{https://en.wikipedia.org/wiki/One-time_pad}{one-time pad}, which Claude Shannon \href{https://doi.org/10.1002/j.1538-7305.1949.tb00928.x}{proved} to be perfectly secure. There is a snag, however. All one-time pads suffer from a serious practical drawback, known as the \emph{key distribution problem}. Each key bit can be used only once, to encrypt a single message bit. In order to maintain their private communication, Alice and Bob, who may be miles apart, must find a way to keep generating fresh key bits and distributing them between themselves. Solve this key distribution problem, combine it with the one-time pad, and you have constructed a truly unbreakable cipher!
 
-The good news is that it can be done, and one can only be amazed at how well quantum physics lends itself to this task. There are, roughly speaking, two types of quantum key distribution, exemplified by two protocols: BB84, proposed by Charles Bennett and Gilles Brassard in 1984~\cite{BB84}, building on Stephen Wiesner's idea of conjugate coding~\cite{Wiesner1983}, and E91, which I proposed in 1991~\cite{Ekert1991}. The first relies on Alice sending suitably polarised photons to Bob, and derives its security from the fact that certain polarisations of a photon cannot be reliably distinguished. However, it tacitly assumes that the devices used to prepare and measure the photons are genuinely quantum, fully trusted and operating as intended. Users have to rely on certification by trusted agencies and must ensure that the devices are free from any tampering or hidden flaws. Here we do not want to make such assumptions: we are paranoid about security and we trust no one. We therefore concentrate on the second protocol, E91, which, as it later turned out, can do without this assumption altogether: the devices, in effect, certify themselves~\cite{MayersYao1998,BarrettHardyKent2005,Acin2007,VaziraniVidick2014,EkertRenner2014}. It offers the most extreme form of security, unattainable by classical means, and the reason it works so well can be traced to the very foundations of quantum theory: its inherent indeterminism and nonlocality.
+The good news is that it can be done, and one can only be amazed at how well quantum physics lends itself to this task. There are, roughly speaking, two types of quantum key distribution, exemplified by two protocols: \href{https://doi.org/10.1016/j.tcs.2014.05.025}{BB84}, proposed by Charles Bennett and Gilles Brassard in 1984, building on Stephen Wiesner's idea of \href{https://doi.org/10.1145/1008908.1008920}{conjugate coding}, and \href{https://doi.org/10.1103/PhysRevLett.67.661}{E91}, which I proposed in 1991. The first relies on Alice sending suitably polarised photons to Bob, and derives its security from the fact that certain polarisations of a photon cannot be reliably distinguished. However, it tacitly assumes that the devices used to prepare and measure the photons are genuinely quantum, fully trusted and operating as intended. Users have to rely on certification by trusted agencies and must ensure that the devices are free from any tampering or hidden flaws. Here we do not want to make such assumptions: we are paranoid about security and we trust no one. We therefore concentrate on the second protocol, E91, which, \href{https://doi.org/10.1038/nature13132}{as it later turned out}, can do without this assumption altogether: the devices, in effect, certify themselves. It offers the most extreme form of security, unattainable by classical means, and the reason it works so well can be traced to the very foundations of quantum theory: its inherent indeterminism and nonlocality.
 
 In the device-independent scenario, an all-powerful adversary, Eve, is in charge of the key distribution. She prepares two sealed and impregnable devices, and gives one to Alice and one to Bob. The inner workings of the devices are unknown to Alice and Bob, but they can take them to their respective locations and probe them with randomly and independently chosen binary inputs, to which the devices respond with binary outputs. For Alice's and Bob's inputs $x$ and $y$, their devices generate outputs $a$ and $b$, respectively. If, over many rounds, the responses of the two devices show a certain pattern, then the output bits can be turned into a secret key.
 
-\begin{sidebox}[nobreak=true]
+\begin{mdframed}[nobreak=true,linecolor=teal,linewidth=1pt,backgroundcolor=teal!5,
+  innerleftmargin=12pt,innerrightmargin=12pt,innertopmargin=10pt,innerbottommargin=10pt,
+  skipabove=12pt,skipbelow=12pt]
 \begin{center}
 \includegraphics[width=0.9\linewidth]{alicebob-tinted.jpg}
 \end{center}
@@ -75,7 +49,7 @@ In the device-independent scenario, an all-powerful adversary, Eve, is in charge
   a\oplus b = xy,
 \]
 then the boxes generate genuinely unpredictable outcomes, which can be turned into a secret key.
-\end{sidebox}
+\end{mdframed}
 
 At first sight this makes no sense. Surely, if Eve manufactured the two devices, she could also have pre-programmed them, and hence she would know how they respond to all possible inputs, which, of course, would render the resulting keys insecure. Surprisingly, if Alice and Bob choose their inputs freely, so that Eve does not know in advance which inputs will be chosen in each round, and the devices are kept separated and incommunicado, then some patterns of outputs cannot be pre-programmed. For example, the requirement that in each round the outputs are identical for all inputs except when Alice and Bob both choose input $1$, in which case the outputs must be different, that is
 \[
@@ -85,17 +59,20 @@ defeats the programming prowess of any Eve, no matter how powerful. To see this,
 \[
   a(0) = b(0), \qquad b(0) = a(1), \qquad a(1) \neq b(1), \qquad b(1) = a(0).
 \]
-This is impossible. Follow the chain: the first, second and fourth conditions give $a(1) = b(0) = a(0) = b(1)$, that is $a(1) = b(1)$, in flat contradiction with the third. So, for any pair of pre-programmed response functions $a(x)$ and $b(y)$, at most three of the four relations can hold. Because the inputs $x$ and $y$ are chosen uniformly at random, the success probability per round is bounded by $3/4$, that is 75\%. This is just another way of stating Bell's inequality, in the form given by John Clauser, Michael Horne, Abner Shimony and Richard Holt~\cite{CHSH1969}. A success rate above 75\% indicates outputs that are not pre-programmed or predetermined, and hence unknown to any third party, Eve included. No classical devices can deliver such a performance, but quantum devices can, pushing the success rate to about 85\% (the exact figure, $\cos^2(\pi/8)\approx 85.4\%$, is known as Tsirelson's bound~\cite{Tsirelson1980}). Thus, if Eve offers Alice and Bob quantum devices that beat the 75\% classical limit, she has to concede that at least some of the output bits will be unknown to her. From the success rate Alice and Bob infer how much Eve may know about the output bits and then, if she does not know too much, they use conventional cryptographic tools to turn the partially secret bits into fewer, perfectly secret ones, which form the cryptographic key.
+This is impossible. Follow the chain: the first, second and fourth conditions give $a(1) = b(0) = a(0) = b(1)$, that is $a(1) = b(1)$, in flat contradiction with the third. So, for any pair of pre-programmed response functions $a(x)$ and $b(y)$, at most three of the four relations can hold. Because the inputs $x$ and $y$ are chosen uniformly at random, the success probability per round is bounded by $3/4$, that is 75\%. This is just another way of stating Bell's inequality, in the form given by \href{https://doi.org/10.1103/PhysRevLett.23.880}{John Clauser, Michael Horne, Abner Shimony and Richard Holt}. A success rate above 75\% indicates outputs that are not pre-programmed or predetermined, and hence unknown to any third party, Eve included. No classical devices can deliver such a performance, but quantum devices can, pushing the success rate to about 85\% (the exact figure, $\cos^2(\pi/8)\approx 85.4\%$, is known as \href{https://doi.org/10.1007/BF00417500}{Tsirelson's bound}). Thus, if Eve offers Alice and Bob quantum devices that beat the 75\% classical limit, she has to concede that at least some of the output bits will be unknown to her. From the success rate Alice and Bob infer how much Eve may know about the output bits and then, if she does not know too much, they use conventional cryptographic tools to turn the partially secret bits into fewer, perfectly secret ones, which form the cryptographic key.
 
-How do you make device-independent quantum key distribution work in practice? It turns out that the only way to beat the 75\% limit is to use quantum entanglement. Two distinct particles, for example two photons, may form an entangled state in which they respond to measurements, carried out on each of them separately, in a highly coordinated manner. They behave as if they were magically linked, and the link persists even when the particles are far apart and there is not enough time for any signal to pass between them to coordinate their responses. This behaviour cannot be explained by the common causes responsible for the everyday correlations we are accustomed to. While intuitively baffling, entanglement is a direct consequence of the mathematical formalism of quantum theory; it was brought to light by Albert Einstein, Boris Podolsky and Nathan Rosen, and by Erwin Schr\"odinger, both in 1935~\cite{EPR1935,Schrodinger1935}, long before the technology existed to observe it. Today entangled particles are routinely generated in laboratories all over the world, and their remarkable properties are the subject of intense research. And they can be put to good use, too. Given a sufficient supply of perfectly entangled particles, delivered to their cryptographic devices, Alice and Bob can choose measurements that make two identical and random strings of bits pop up at their respective locations, ready to be used as cryptographic keys. In this case their inputs, $x$ and $y$, specify which measurement is to be performed on the particles, and the outputs, $a$ and $b$, are the respective results. Some of the results form the key; the rest are used to run a simple statistical test---the success rate in satisfying the condition we have just described---which reveals any attempt at eavesdropping on the key.
+How do you make device-independent quantum key distribution work in practice? It turns out that the only way to beat the 75\% limit is to use quantum entanglement. Two distinct particles, for example two photons, may form an entangled state in which they respond to measurements, carried out on each of them separately, in a highly coordinated manner. They behave as if they were magically linked, and the link persists even when the particles are far apart and there is not enough time for any signal to pass between them to coordinate their responses. This behaviour cannot be explained by the common causes responsible for the everyday correlations we are accustomed to. While intuitively baffling, entanglement is a direct consequence of the mathematical formalism of quantum theory; it was brought to light in 1935 by \href{https://doi.org/10.1103/PhysRev.47.777}{Albert Einstein, Boris Podolsky and Nathan Rosen}, and by \href{https://doi.org/10.1017/S0305004100013554}{Erwin Schr\"odinger}, long before the technology existed to observe it. Today entangled particles are routinely generated in laboratories all over the world, and their remarkable properties are the subject of intense research. And they can be put to good use, too. Given a sufficient supply of perfectly entangled particles, delivered to their cryptographic devices, Alice and Bob can choose measurements that make two identical and random strings of bits pop up at their respective locations, ready to be used as cryptographic keys. In this case their inputs, $x$ and $y$, specify which measurement is to be performed on the particles, and the outputs, $a$ and $b$, are the respective results. Some of the results form the key; the rest are used to run a simple statistical test---the success rate in satisfying the condition we have just described---which reveals any attempt at eavesdropping on the key.
 
-Needless to say, proving security under such weak assumptions, with all the nuts and bolts, is considerably more challenging than in the case of trusted devices. Between the two extremes---at a success rate of 75\% Eve may know everything about the key, and at 85\% she knows nothing---lies an important twilight zone. Suppose the success rate is 80\%; then what? We must put an upper bound on Eve's knowledge for any intermediate success rate, as this determines how Alice and Bob turn their raw output strings into a shorter but secret key. This is not easy. Deriving the key rate (the ratio between the length of the distillable key and the length of the raw output, in the limit of a large number of rounds) required considerable mathematical gymnastics, especially as each round's output may depend on the entire history of earlier rounds. Remember, Eve can manufacture the devices as she sees fit---equipping them with quantum or classical memories that let successive outputs depend on everything that happened before. Despite all this, a sequence of increasingly powerful results has been proven over the last twenty-five years or so~\cite{MayersYao1998,BarrettHardyKent2005,Acin2007,VaziraniVidick2014,ArnonFriedman2018,DupuisFawziRenner2020}, and we now know that Eve's uncertainty grows steadily, in proportion to the number of rounds. This is of great comfort to experimentalists: reasonable key rates can be achieved even in noisy implementations.
+Needless to say, proving security under such weak assumptions, with all the nuts and bolts, is considerably more challenging than in the case of trusted devices. Between the two extremes---at a success rate of 75\% Eve may know everything about the key, and at 85\% she knows nothing---lies an important twilight zone. Suppose the success rate is 80\%; then what? We must put an upper bound on Eve's knowledge for any intermediate success rate, as this determines how Alice and Bob turn their raw output strings into a shorter but secret key. This is not easy. Deriving the key rate (the ratio between the length of the distillable key and the length of the raw output, in the limit of a large number of rounds) required considerable mathematical gymnastics, especially as each round's output may depend on the entire history of earlier rounds. Remember, Eve can manufacture the devices as she sees fit---equipping them with quantum or classical memories that let successive outputs depend on everything that happened before. Despite all this, over the last twenty-five years or so, a sequence of increasingly powerful results has been proven---from the pioneering work of \href{https://arxiv.org/abs/quant-ph/9809039}{Dominic Mayers and Andrew Yao}, through that of \href{https://doi.org/10.1103/PhysRevLett.95.010503}{Jonathan Barrett, Lucien Hardy and Adrian Kent}, \href{https://doi.org/10.1103/PhysRevLett.98.230501}{Antonio Ac\'in and colleagues}, and \href{https://doi.org/10.1103/PhysRevLett.113.140501}{Umesh Vazirani and Thomas Vidick}, to the technique of \href{https://doi.org/10.1038/s41467-017-02307-4}{entropy accumulation}---and we now know that Eve's uncertainty grows steadily, in proportion to the number of rounds. This is of great comfort to experimentalists: reasonable key rates can be achieved even in noisy implementations.
 
-\begin{remark}
-  A more detailed analysis is beyond the scope of this article; the interested reader is referred to the very readable book by Rotem Arnon-Friedman~\cite{ArnonFriedmanBook}, an adapted version of her ETH PhD thesis~\cite{ArnonFriedmanThesis}. I recall a time when, according to Renato Renner, her PhD supervisor, Rotem was probably the only person on the planet who really knew all the technical details of the proof. Unlike some AI systems today, Rotem was more than willing to explain it to me and others in a language that humans can understand.
-\end{remark}
+\begin{mdframed}[topline=false,bottomline=false,rightline=false,
+  linecolor=teal,linewidth=1.5pt,leftmargin=1.5em,rightmargin=1.5em,
+  innerleftmargin=10pt,innerrightmargin=0pt,innertopmargin=2pt,innerbottommargin=2pt,
+  skipabove=10pt,skipbelow=10pt,font=\small\itshape]
+A more detailed analysis is beyond the scope of this article; the interested reader is referred to the very readable \href{https://doi.org/10.1007/978-3-030-60231-4}{book by Rotem Arnon-Friedman}, an adapted version of her \href{https://arxiv.org/abs/1812.10922}{ETH PhD thesis}. I recall a time when, according to Renato Renner, her PhD supervisor, Rotem was probably the only person on the planet who really knew all the technical details of the proof. Unlike some AI systems today, Rotem was more than willing to explain it to me and others in a language that humans can understand.
+\end{mdframed}
 
-Security proofs were not easy; experiments were harder still. The first use of entangled photons for information security took place in the scenic town of Malvern, home of what in the early 1990s was called the \href{https://en.wikipedia.org/wiki/Defence_Evaluation_and_Research_Agency}{Defence Research Agency}. It was an interesting institution, the successor to the Royal Signals and Radar Establishment, where much of Britain's wartime radar was developed in the 1940s, and where the belief that curiosity-driven research is not a waste of time was still very much alive. There, working together with John Rarity and Paul Tapster, we used entangled photons and quantum interferometry to show that the idea could actually work~\cite{ERTP1992}, even though we had no comprehensive security analysis to back it up---that was still work in progress, and remained so for quite a while. The Malvern experiments thus mark the beginning of a long journey from theoretical proposals to practical implementations.
+Security proofs were not easy; experiments were harder still. The first use of entangled photons for information security took place in the scenic town of Malvern, home of what in the early 1990s was called the \href{https://en.wikipedia.org/wiki/Defence_Evaluation_and_Research_Agency}{Defence Research Agency}. It was an interesting institution, the successor to the Royal Signals and Radar Establishment, where much of Britain's wartime radar was developed in the 1940s, and where the belief that curiosity-driven research is not a waste of time was still very much alive. There, working together with John Rarity and Paul Tapster, we used entangled photons and quantum interferometry to \href{https://doi.org/10.1103/PhysRevLett.69.1293}{show that the idea could actually work}, even though we had no comprehensive security analysis to back it up---that was still work in progress, and remained so for quite a while. The Malvern experiments thus mark the beginning of a long journey from theoretical proposals to practical implementations.
 
 \begin{center}
 \includegraphics[width=0.8\linewidth]{raritytapster.jpg}\\[6pt]
@@ -104,193 +81,14 @@ John Rarity (left) and Paul Tapster (right) in early 1992, aligning a spontaneou
 \end{minipage}
 \end{center}
 
-The E91 key distribution scheme is essentially an adaptation of a test proposed by John Bell in 1964 to rule out so-called local hidden variables in quantum theory~\cite{Bell1964}. About a hundred years ago, when quantum theory was still in its infancy, there was a great deal of unease about its indeterminism and nonlocality. Why should measurement results be inherently unpredictable---to me, to you, to anyone? Perhaps we are missing something in our description of reality; perhaps there are hidden parameters we do not yet know about, and once we discover them and interpret them properly we will be able to make precise predictions. Einstein, the most notable proponent of this view, summed it up in his famous quip that God does not play dice. Then came Bell and showed that the question can be settled by an experiment that is essentially equivalent to our key distribution set-up: a success rate above 75\% refutes local hidden variables. The experiments were performed~\cite{FreedmanClauser1972,AspectDalibardRoger1982}, and local hidden variables were refuted---which earned Alain Aspect, John Clauser and Anton Zeilinger the 2022 Nobel Prize in Physics~\cite{Nobel2022}.
+The E91 key distribution scheme is essentially an adaptation of a test devised by \href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{John Bell} in 1964 to rule out so-called local hidden variables in quantum theory. About a hundred years ago, when quantum theory was still in its infancy, there was a great deal of unease about its indeterminism and nonlocality. Why should measurement results be inherently unpredictable---to me, to you, to anyone? Perhaps we are missing something in our description of reality; perhaps there are hidden parameters we do not yet know about, and once we discover them and interpret them properly we will be able to make precise predictions. Einstein, the most notable proponent of this view, summed it up in his famous quip that God does not play dice. Then came Bell, who showed that the question can be settled by an experiment that is essentially equivalent to our key distribution set-up: a success rate above 75\% refutes local hidden variables. The experiments were performed, first by \href{https://doi.org/10.1103/PhysRevLett.28.938}{Stuart Freedman and John Clauser} and later, more convincingly, by \href{https://doi.org/10.1103/PhysRevLett.49.1804}{Alain Aspect and his colleagues}, and local hidden variables were refuted---which earned Aspect, Clauser and Anton Zeilinger the \href{https://www.nobelprize.org/prizes/physics/2022/summary/}{2022 Nobel Prize in Physics}.
 
-That said, a convincing demonstration of device-independent quantum key distribution is in many ways more demanding than the refutation of local hidden variables. It must close every possible ``loophole'': detectors must be efficient enough that missed particles cannot fake the statistics, and measurement choices must be made, and results recorded, before any signal could travel between the stations. Nature may not be malicious enough to exploit loopholes in our experiments to fool us, but our adversaries can do just that. Closing the loopholes thus became essential if Bell tests were to be of any cryptographic value. This challenge rejuvenated interest in Bell experiments. Before 1991, tests of Bell inequalities were widely regarded as a philosophical matter with no practical consequence; the E91 proposal changed this by giving nonlocality an operational meaning. Many new experimental techniques had to be developed before all the loopholes could be closed in a single experiment, which was first achieved in 2015, by three groups, in Delft, Vienna and Boulder~\cite{Hensen2015,Giustina2015,Shalm2015} (for a popular account see~\cite{Miller2016}). Finally, in 2022, the first proof-of-principle implementations of device-independent quantum key distribution were reported: by David Nadlinger and colleagues with trapped ions in Oxford~\cite{Nadlinger2022}, by Wei Zhang and colleagues with single atoms in Harald Weinfurter's group in Munich~\cite{Zhang2022}, and with photons by Wen-Zhao Liu and colleagues in Jian-Wei Pan's group in Hefei~\cite{Liu2022}. The field has been gathering pace ever since.
+That said, a convincing demonstration of device-independent quantum key distribution is in many ways more demanding than the refutation of local hidden variables. It must close every possible ``loophole'': detectors must be efficient enough that missed particles cannot fake the statistics, and measurement choices must be made, and results recorded, before any signal could travel between the stations. Nature may not be malicious enough to exploit loopholes in our experiments to fool us, but our adversaries can do just that. Closing the loopholes thus became essential if Bell tests were to be of any cryptographic value. This challenge rejuvenated interest in Bell experiments. Before 1991, tests of Bell inequalities were widely regarded as a philosophical matter with no practical consequence; the E91 proposal changed this by giving nonlocality an operational meaning. Many new experimental techniques had to be developed before all the loopholes could be closed in a single experiment, which was first achieved in 2015 by three groups, in \href{https://doi.org/10.1038/nature15759}{Delft}, \href{https://doi.org/10.1103/PhysRevLett.115.250401}{Vienna} and \href{https://doi.org/10.1103/PhysRevLett.115.250402}{Boulder} (for a popular account see \href{https://physicstoday.aip.org/news/three-groups-close-the-loopholes-in-tests-of-bells-theorem}{\emph{Physics Today}}). Finally, in 2022, the first proof-of-principle implementations of device-independent quantum key distribution were reported: by \href{https://doi.org/10.1038/s41586-022-04941-5}{David Nadlinger and colleagues} with trapped ions in Oxford, by \href{https://doi.org/10.1038/s41586-022-04891-y}{Wei Zhang and colleagues} with single atoms in Harald Weinfurter's group in Munich, and with photons by \href{https://doi.org/10.1103/PhysRevLett.129.050502}{Wen-Zhao Liu and colleagues} in Jian-Wei Pan's group in Hefei. The field has been gathering pace ever since.
 
-At the time of writing, in 2026, the most impressive demonstration of device-independent quantum key distribution is another Hefei experiment of Jian-Wei Pan and his colleagues, whose title speaks for itself: \emph{Device-independent quantum key distribution over 100\,km with single atoms}~\cite{Lu2026}. Two nodes, each holding a single rubidium atom---think of them as Alice and Bob---emit photons that are converted to telecom wavelengths and sent through optical fibre to a central station, where the detection of a single photon heralds entanglement between the two atoms. With 100\,km of fibre the experiment shows a positive key rate in the limit of many rounds; with 11\,km it delivers a key that is secure, with all the finite-statistics corrections, against the most general attacks. The nodes still sit in the same laboratory, with the fibre wound on spools, and the key trickles out slowly, but the direction of travel is clear. This experiment suggests that device-independent quantum key distribution could become a practical proposition much sooner than many of us thought. 
+At the time of writing, in 2026, the most impressive demonstration of device-independent quantum key distribution is another Hefei experiment by Jian-Wei Pan and his colleagues, whose title speaks for itself: \href{https://doi.org/10.1126/science.aec6243}{\emph{Device-independent quantum key distribution over 100\,km with single atoms}}. Two nodes, each holding a single rubidium atom---think of them as Alice and Bob---emit photons that are converted to telecom wavelengths and sent through optical fibre to a central station, where the detection of a single photon heralds entanglement between the two atoms. With 100\,km of fibre the experiment shows a positive key rate in the limit of many rounds; with 11\,km it delivers a key that is secure, with all the finite-statistics corrections, against the most general attacks. The nodes still sit in the same laboratory, with the fibre wound on spools, and the key trickles out slowly, but the direction of travel is clear. This experiment suggests that device-independent quantum key distribution could become a practical proposition much sooner than many of us thought.
 
-In this brief description I have, of course, swept many technical subtleties under the carpet. Perhaps I should add that the device-independent scenario does not have to involve untrusted devices. In practice the protocol is more likely to offer an additional layer of security to quantum cryptography with trusted devices, protecting against attacks that exploit unintentional flaws in their design. 
+In this brief description I have, of course, swept many technical subtleties under the carpet. Perhaps I should add that the device-independent scenario does not have to involve untrusted devices. In practice the protocol is more likely to offer an additional layer of security to quantum cryptography with trusted devices, protecting against attacks that exploit unintentional flaws in their design.
 
-So where does it al eave us? Can quantum cryptography be the answer to our current AI-fuelled worries about privacy? Everyday worries will most likely be addressed by the new post-quantum standards and by tweaking existing public-key cryptosystems~\cite{NISTPQC2024}, but for the paranoid ones device-independent schemes, such as E91, are an interesting proposition. Indeed, why bet on the slowness of technological progress, or on the limits of cleverness? A smarter algorithm---found by a human, a quantum computer, or an AI that never sleeps---could render a computationally secure cipher obsolete overnight, and retroactively expose everything recorded today. Device-independent quantum cryptography is a bet of a different kind. Its security does not depend on what anyone can compute; it rests on the laws of physics. No amount of mathematical brilliance, artificial or otherwise, can bypass quantum theory. So, will quantum physics save our privacy? Perhaps. We, the paranoid ones, think so, but only time will tell.
-
-%%% ====================================================================
-\begin{thebibliography}{99}\small
-\setlength{\itemsep}{2pt}
-
-\bibitem{RSA1978}
-R.\,L.~Rivest, A.~Shamir and L.~Adleman, ``A method for obtaining digital
-signatures and public-key cryptosystems'', \emph{Commun.\ ACM} \textbf{21},
-120 (1978), \doi{10.1145/359340.359342}.
-
-\bibitem{Shor1994}
-P.\,W.~Shor, ``Algorithms for quantum computation: discrete logarithms and
-factoring'', \emph{Proc.\ 35th Annual Symposium on Foundations of Computer
-Science} (IEEE, 1994), p.~124, \doi{10.1109/SFCS.1994.365700}.
-
-\bibitem{Grover1996}
-L.\,K.~Grover, ``A fast quantum mechanical algorithm for database search'',
-\emph{Proc.\ 28th Annual ACM Symposium on Theory of Computing} (1996),
-p.~212, \doi{10.1145/237814.237866}.
-
-\bibitem{CastryckDecru2022}
-W.~Castryck and T.~Decru, ``An efficient key recovery attack on SIDH'',
-\emph{IACR Cryptology ePrint Archive}, Report 2022/975,
-\href{https://eprint.iacr.org/2022/975}{eprint.iacr.org/2022/975}.
-
-\bibitem{Shannon1949}
-C.\,E.~Shannon, ``Communication theory of secrecy systems'', \emph{Bell
-Syst.\ Tech.\ J.} \textbf{28}, 656 (1949),
-\doi{10.1002/j.1538-7305.1949.tb00928.x}.
-
-\bibitem{BB84}
-C.\,H.~Bennett and G.~Brassard, ``Quantum cryptography: public key
-distribution and coin tossing'', \emph{Proc.\ IEEE Int.\ Conf.\ on Computers,
-Systems and Signal Processing}, Bangalore (1984), p.~175; reprinted in
-\emph{Theor.\ Comput.\ Sci.}\ \textbf{560}, 7 (2014),
-\doi{10.1016/j.tcs.2014.05.025}.
-
-\bibitem{Wiesner1983}
-S.~Wiesner, ``Conjugate coding'', \emph{SIGACT News} \textbf{15}, 78 (1983),
-\doi{10.1145/1008908.1008920}.
-
-\bibitem{Ekert1991}
-A.\,K.~Ekert, ``Quantum cryptography based on Bell's theorem'',
-\emph{Phys.\ Rev.\ Lett.}\ \textbf{67}, 661 (1991),
-\doi{10.1103/PhysRevLett.67.661}.
-
-\bibitem{MayersYao1998}
-D.~Mayers and A.~Yao, ``Quantum cryptography with imperfect apparatus'',
-\emph{Proc.\ 39th Annual Symposium on Foundations of Computer Science}
-(IEEE, 1998), p.~503, \arxiv{quant-ph/9809039}.
-
-\bibitem{BarrettHardyKent2005}
-J.~Barrett, L.~Hardy and A.~Kent, ``No signaling and quantum key
-distribution'', \emph{Phys.\ Rev.\ Lett.}\ \textbf{95}, 010503 (2005),
-\doi{10.1103/PhysRevLett.95.010503}.
-
-\bibitem{Acin2007}
-A.~Ac\'in, N.~Brunner, N.~Gisin, S.~Massar, S.~Pironio and V.~Scarani,
-``Device-independent security of quantum cryptography against collective
-attacks'', \emph{Phys.\ Rev.\ Lett.}\ \textbf{98}, 230501 (2007),
-\doi{10.1103/PhysRevLett.98.230501}.
-
-\bibitem{VaziraniVidick2014}
-U.~Vazirani and T.~Vidick, ``Fully device-independent quantum key
-distribution'', \emph{Phys.\ Rev.\ Lett.}\ \textbf{113}, 140501 (2014),
-\doi{10.1103/PhysRevLett.113.140501}.
-
-\bibitem{EkertRenner2014}
-A.~Ekert and R.~Renner, ``The ultimate physical limits of privacy'',
-\emph{Nature} \textbf{507}, 443 (2014), \doi{10.1038/nature13132}.
-
-\bibitem{CHSH1969}
-J.\,F.~Clauser, M.\,A.~Horne, A.~Shimony and R.\,A.~Holt, ``Proposed
-experiment to test local hidden-variable theories'', \emph{Phys.\ Rev.\
-Lett.}\ \textbf{23}, 880 (1969), \doi{10.1103/PhysRevLett.23.880}.
-
-\bibitem{Tsirelson1980}
-B.\,S.~Cirel'son, ``Quantum generalizations of Bell's inequality'',
-\emph{Lett.\ Math.\ Phys.}\ \textbf{4}, 93 (1980), \doi{10.1007/BF00417500}.
-
-\bibitem{EPR1935}
-A.~Einstein, B.~Podolsky and N.~Rosen, ``Can quantum-mechanical description
-of physical reality be considered complete?'', \emph{Phys.\ Rev.}\
-\textbf{47}, 777 (1935), \doi{10.1103/PhysRev.47.777}.
-
-\bibitem{Schrodinger1935}
-E.~Schr\"odinger, ``Discussion of probability relations between separated
-systems'', \emph{Math.\ Proc.\ Cambridge Philos.\ Soc.}\ \textbf{31}, 555
-(1935), \doi{10.1017/S0305004100013554}.
-
-\bibitem{ArnonFriedman2018}
-R.~Arnon-Friedman, F.~Dupuis, O.~Fawzi, R.~Renner and T.~Vidick,
-``Practical device-independent quantum cryptography via entropy
-accumulation'', \emph{Nat.\ Commun.}\ \textbf{9}, 459 (2018),
-\doi{10.1038/s41467-017-02307-4}.
-
-\bibitem{DupuisFawziRenner2020}
-F.~Dupuis, O.~Fawzi and R.~Renner, ``Entropy accumulation'',
-\emph{Commun.\ Math.\ Phys.}\ \textbf{379}, 867 (2020),
-\doi{10.1007/s00220-020-03839-5}.
-
-\bibitem{ArnonFriedmanBook}
-R.~Arnon-Friedman, \emph{Device-Independent Quantum Information Processing:
-A Simplified Analysis}, Springer Theses (Springer, 2020),
-\doi{10.1007/978-3-030-60231-4}.
-
-\bibitem{ArnonFriedmanThesis}
-R.~Arnon-Friedman, \emph{Reductions to IID in Device-independent Quantum
-Information Processing}, PhD thesis, ETH Zurich (2018), \arxiv{1812.10922}.
-
-\bibitem{ERTP1992}
-A.\,K.~Ekert, J.\,G.~Rarity, P.\,R.~Tapster and G.\,M.~Palma, ``Practical
-quantum cryptography based on two-photon interferometry'', \emph{Phys.\
-Rev.\ Lett.}\ \textbf{69}, 1293 (1992), \doi{10.1103/PhysRevLett.69.1293}.
-
-\bibitem{Bell1964}
-J.\,S.~Bell, ``On the Einstein Podolsky Rosen paradox'', \emph{Physics}
-\textbf{1}, 195 (1964), \doi{10.1103/PhysicsPhysiqueFizika.1.195}.
-
-\bibitem{FreedmanClauser1972}
-S.\,J.~Freedman and J.\,F.~Clauser, ``Experimental test of local
-hidden-variable theories'', \emph{Phys.\ Rev.\ Lett.}\ \textbf{28}, 938
-(1972), \doi{10.1103/PhysRevLett.28.938}.
-
-\bibitem{AspectDalibardRoger1982}
-A.~Aspect, J.~Dalibard and G.~Roger, ``Experimental test of Bell's
-inequalities using time-varying analyzers'', \emph{Phys.\ Rev.\ Lett.}\
-\textbf{49}, 1804 (1982), \doi{10.1103/PhysRevLett.49.1804}.
-
-\bibitem{Nobel2022}
-The Nobel Prize in Physics 2022,
-\href{https://www.nobelprize.org/prizes/physics/2022/summary/}{nobelprize.org/prizes/physics/2022/summary}.
-
-\bibitem{Hensen2015}
-B.~Hensen \emph{et al.}, ``Loophole-free Bell inequality violation using
-electron spins separated by 1.3 kilometres'', \emph{Nature} \textbf{526},
-682 (2015), \doi{10.1038/nature15759}.
-
-\bibitem{Giustina2015}
-M.~Giustina \emph{et al.}, ``Significant-loophole-free test of Bell's
-theorem with entangled photons'', \emph{Phys.\ Rev.\ Lett.}\ \textbf{115},
-250401 (2015), \doi{10.1103/PhysRevLett.115.250401}.
-
-\bibitem{Shalm2015}
-L.\,K.~Shalm \emph{et al.}, ``Strong loophole-free test of local realism'',
-\emph{Phys.\ Rev.\ Lett.}\ \textbf{115}, 250402 (2015),
-\doi{10.1103/PhysRevLett.115.250402}.
-
-\bibitem{Miller2016}
-J.\,L.~Miller, ``Three groups close the loopholes in tests of Bell's
-theorem'', \emph{Physics Today} \textbf{69}(1), 14 (2016),
-\href{https://physicstoday.aip.org/news/three-groups-close-the-loopholes-in-tests-of-bells-theorem}{physicstoday.aip.org}.
-
-\bibitem{Nadlinger2022}
-D.\,P.~Nadlinger \emph{et al.}, ``Experimental quantum key distribution
-certified by Bell's theorem'', \emph{Nature} \textbf{607}, 682 (2022),
-\doi{10.1038/s41586-022-04941-5}.
-
-\bibitem{Zhang2022}
-W.~Zhang \emph{et al.}, ``A device-independent quantum key distribution
-system for distant users'', \emph{Nature} \textbf{607}, 687 (2022),
-\doi{10.1038/s41586-022-04891-y}.
-
-\bibitem{Liu2022}
-W.-Z.~Liu \emph{et al.}, ``Toward a photonic demonstration of
-device-independent quantum key distribution'', \emph{Phys.\ Rev.\ Lett.}\
-\textbf{129}, 050502 (2022), \doi{10.1103/PhysRevLett.129.050502}.
-
-\bibitem{Lu2026}
-B.-W.~Lu \emph{et al.}, ``Device-independent quantum key distribution over
-100\,km with single atoms'', \emph{Science} \textbf{391}, 592 (2026),
-\doi{10.1126/science.aec6243}.
-
-\bibitem{NISTPQC2024}
-NIST, ``NIST releases first 3 finalized post-quantum encryption standards''
-(13 August 2024),
-\href{https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards}{nist.gov}.
-
-\end{thebibliography}
+So where does all this leave us? Can quantum cryptography be the answer to our current AI-fuelled worries about privacy? Everyday worries will most likely be addressed by the new post-quantum standards and by tweaking existing public-key cryptosystems, but for the paranoid ones device-independent schemes, such as E91, are an interesting proposition. Indeed, why bet on the slowness of technological progress, or on the limits of cleverness? A smarter algorithm---found by a human, a quantum computer, or an AI that never sleeps---could render a computationally secure cipher obsolete overnight, and retroactively expose everything recorded today. Device-independent quantum cryptography is a bet of a different kind. Its security does not depend on what anyone can compute; it rests on the laws of physics. No amount of mathematical brilliance, artificial or otherwise, can bypass quantum theory. So, will quantum physics save our privacy? Perhaps. We, the paranoid ones, think so, but only time will tell.
 
 \end{document}
