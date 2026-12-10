@@ -27,6 +27,15 @@
   innertopmargin=10pt,innerbottommargin=10pt,
   skipabove=12pt,skipbelow=12pt]{sidebox}
 
+% Marginal remark: a thin rule on the left, no frame, smaller type.
+\newmdenv[topline=false,bottomline=false,rightline=false,
+  linecolor=teal,linewidth=1.5pt,
+  leftmargin=1.5em,rightmargin=1.5em,
+  innerleftmargin=10pt,innerrightmargin=0pt,
+  innertopmargin=2pt,innerbottommargin=2pt,
+  skipabove=10pt,skipbelow=10pt,
+  font=\small\itshape]{remark}
+
 % DOI / URL helpers for the reference list.
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
@@ -82,9 +91,9 @@ How do you make device-independent quantum key distribution work in practice? It
 
 Needless to say, proving security under such weak assumptions, with all the nuts and bolts, is considerably more challenging than in the case of trusted devices. Between the two extremes---at a success rate of 75\% Eve may know everything about the key, and at 85\% she knows nothing---lies an important twilight zone. Suppose the success rate is 80\%; then what? We must put an upper bound on Eve's knowledge for any intermediate success rate, as this determines how Alice and Bob turn their raw output strings into a shorter but secret key. This is not easy. Deriving the key rate (the ratio between the length of the distillable key and the length of the raw output, in the limit of a large number of rounds) required considerable mathematical gymnastics, especially as each round's output may depend on the entire history of earlier rounds. Remember, Eve can manufacture the devices as she sees fit---equipping them with quantum or classical memories that let successive outputs depend on everything that happened before. Despite all this, a sequence of increasingly powerful results has been proven over the last twenty-five years or so~\cite{MayersYao1998,BarrettHardyKent2005,Acin2007,VaziraniVidick2014,ArnonFriedman2018,DupuisFawziRenner2020}, and we now know that Eve's uncertainty grows steadily, in proportion to the number of rounds. This is of great comfort to experimentalists: reasonable key rates can be achieved even in noisy implementations.
 
-\begin{sidebox}
+\begin{remark}
   A more detailed analysis is beyond the scope of this article; the interested reader is referred to the very readable book by Rotem Arnon-Friedman~\cite{ArnonFriedmanBook}, an adapted version of her ETH PhD thesis~\cite{ArnonFriedmanThesis}. I recall a time when, according to Renato Renner, her PhD supervisor, Rotem was probably the only person on the planet who really knew all the technical details of the proof. Unlike some AI systems today, Rotem was more than willing to explain it to me and others in a language that humans can understand.
-\end{sidebox}
+\end{remark}
 
 Security proofs were not easy; experiments were harder still. The first use of entangled photons for information security took place in the scenic town of Malvern, home of what in the early 1990s was called the \href{https://en.wikipedia.org/wiki/Defence_Evaluation_and_Research_Agency}{Defence Research Agency}. It was an interesting institution, the successor to the Royal Signals and Radar Establishment, where much of Britain's wartime radar was developed in the 1940s, and where the belief that curiosity-driven research is not a waste of time was still very much alive. There, working together with John Rarity and Paul Tapster, we used entangled photons and quantum interferometry to show that the idea could actually work~\cite{ERTP1992}, even though we had no comprehensive security analysis to back it up---that was still work in progress, and remained so for quite a while. The Malvern experiments thus mark the beginning of a long journey from theoretical proposals to practical implementations.
 
