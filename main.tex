@@ -3,13 +3,20 @@
 
 \documentclass[a4paper,11pt]{article}
 
+% Typeface: XCharter -- large x-height, open forms, very legible in print and on screen.
 \usepackage[T1]{fontenc}
+\usepackage{XCharter}
+\usepackage[xcharter]{newtxmath}
 \usepackage{microtype}
-\usepackage[margin=2.5cm]{geometry}
+
+% Measure of about 70 characters per line, slightly opened leading.
+\usepackage[textwidth=14cm,top=3cm,bottom=3cm]{geometry}
+\linespread{1.08}
+
 \usepackage{xcolor}
 \usepackage{graphicx}
 \usepackage{mdframed}
-\usepackage[colorlinks,allcolors=teal]{hyperref}
+\usepackage[colorlinks,allcolors=teal!80!black]{hyperref}
 
 \graphicspath{{figures/}}
 
